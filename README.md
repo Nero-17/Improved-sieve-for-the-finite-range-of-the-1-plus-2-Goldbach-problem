@@ -1,6 +1,8 @@
 # Improved sieve for the finite range of the 1 + 2 Goldbach problem
 
-This repository contains the numerical certificate and Lean checks for the finite-range sieve of Nero Ziyu Li and Zihao Shen. The sieve uses one choice of weights for even integers with $42.83\leq L=\log N\leq 4600$, under the Dirichlet GRH hypothesis of the paper. All margins below are expressed in units of $N V_N(N^{3/32})/6$.
+This repository contains the numerical certificate and Lean checks for the finite-range sieve of Nero Ziyu Li and Zihao Shen. The sieve uses one choice of weights for even integers with $42.83\leq L=\log N\leq 4600$. All margins below are expressed in units of $N V_N(N^{3/32})/6$.
+
+The analytic estimates use Alpöge's theorem that the zeros of the Riemann zeta function and primitive Dirichlet $L$-functions in the open critical strip have real part $1/2$. This theorem supplies the zero input in the supporting derivations. [Formal theorem statements and proofs](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean) · [Independent verification](https://math.mit.edu/~drew/shortgrh/)
 
 The complete numerical supplement is available as [a ZIP archive](sieve-certificate.zip) and as a [browsable directory](certificate/). The derivations and source files in that directory are identical to the files in the archive.
 
