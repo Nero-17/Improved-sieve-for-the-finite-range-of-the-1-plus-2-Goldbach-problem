@@ -1,0 +1,31 @@
+Write \(t=L-90\), \(T(x)=1+x+x^2/2+x^3/6+x^4/24\), and
+\(G=(L/90)T(3t/64)\). The radial principal term satisfies
+\[
+ P(L)\le
+ \frac{1.78108(3/32)(.27629L-1.345)}
+      {(1-.000222)(.2375L-1.465)}
+ +10^{-6}\left\{\frac{546}{T(3t/64)^2}
+             +\frac{9705}{G(14+G)}\right\}+10^{-58}.
+\]
+Indeed, write \(F(L)\) for the first fraction without \(1/(1-.000222)\),
+set \(c=.000222\), and put \(\epsilon_0=2e^{-135/32}/(135/16)\).
+The Euler correction \(E\) has a power series in \(e^{-3L/32}\) with
+nonnegative coefficients and constant term 1. Hence
+\(E(L)-1\le(E(90)-1)e^{-3t/32}\). The variable part of
+\(\epsilon(L)\) is \(\epsilon_0 x\), with
+\(x=(90/L)e^{-3t/64}\le1/G\). Since \(F\) and \(\epsilon\) decrease,
+the excess above \(F(L)/(1-c)\), apart from \(10^{-58}\), is at most
+\[
+ \frac{F(90)}{1-\epsilon_0}
+ \left\{(E(90)-1)e^{-3t/32}
+       +\frac{(\epsilon_0x-c)_+}{1-c}\right\}.
+\]
+The coefficients \(10^6F(90)(E(90)-1)/(1-\epsilon_0)\) and
+\(10^6F(90)(\epsilon_0-c)/[(1-\epsilon_0)(1-c)]\) are below
+\(546,647\). Since \(\epsilon_0<16c\),
+\((\epsilon_0x-c)_+\le15(\epsilon_0-c)x^2/(14x+1)\) for
+\(0\le x\le1\), since the difference before division by \(14x+1\) is
+\((1-x)[c+(15c-\epsilon_0)x]\). This proves the bound.
+The bound is decreasing and convex because \(T'^2-TT''=
+(x^3/6)(1+3x/4+x^2/4+x^3/24)\ge0\), and
+\(v\mapsto15v^2/(14v+1)\) is increasing and convex on \(v\ge0\).

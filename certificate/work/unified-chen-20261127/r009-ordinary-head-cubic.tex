@@ -1,0 +1,91 @@
+% Drop-in alternative to r009-ordinary-head-short.tex.
+\begin{lemma}[The first three Rosser cells]\label{lem:r009-ordinary-head-short}
+Sift \(3,5,7\) exactly in Section~3 and take the left endpoint at \(19\)
+as unit. With top label \(T\ge1\) and remaining level \(C\), the normalized
+first-rejection errors are at most
+\[
+ g_\pm(C/T)-.36h_\pm(C/T)/T+.000014T^2,\qquad
+ g_+=F-1,\quad g_-=1-f,\quad h_\pm=-g_\pm',
+\]
+for \(C/T\ge1\) in the upper sieve and \(C/T\ge2\) in the lower.
+\end{lemma}
+\begin{proof}
+Write \(u=15/16,\ w=33/40\). In units of the left endpoint at 17
+the first two cells have endpoints \(w,11/12,1\). Their upper and lower
+errors are \(U(s)=\min(w^{-1}-1,(3/s-1)_+)\) and
+\(D(s)=\Pr(\tau_{13}+3\tau_{11}\ge s)/99\), by the one- and two-prime
+rejection tests and the density \(J_p(p-1)\,dt/t^2\).
+In units at 19 the last label \(t\) runs from \(u\) to 1. The errors
+at \(T=1\), multiplied by \(u\), become
+\[
+ \begin{aligned}
+ &U(s/u)+\tfrac1{16}\mathbb E[
+  {\bf1}_{3t\ge s}+{\bf1}_{3t<s}D((s-t)/u)],\\
+ &D(s/u)+\tfrac1{16}\mathbb E U((s-t)/u).
+ \end{aligned}
+\]
+Up to \(s=3u\) the upper error equals \(\min((uw)^{-1}-1,3/s-1)\).
+To \(s=3\) it is at most \(3/s-1+1/1485\). The comparison follows
+from \(3uw(2e^\gamma-3)>.36(2e^\gamma)\), with slack \(>.033\)
+on \([3u,3]\) before charging \(1/1485\).
+For \(s\ge3\), setting \(t,\tau_{13}\le1\) bounds the upper error by
+\(\min(1,[(3w/((s-1)/u-1)-.9)/.1]_+)/1485\).
+This is at most \(.00262(4.515625-s)_+\) by the chord between its two
+interior breaks. For \(2\le s\le1+3u\) the lower error times \(u\)
+is at most
+\[
+ \tfrac1{99}\min(1,[(3w/(s/u-1)-.9)/.1]_+)
+ +\tfrac1{16}\min(w^{-1}-1,[3u/(s-1)-1]_+).
+\]
+This is convex between \(2,417/128,425/128,225/64,1+3u\);
+at those endpoints it is at most \(.045u(1+3u-s)\).
+Beyond \(1+3u\) it vanishes. Inactive primes delete rejected prefixes
+and increase the normalizing product.
+
+On each integer interval the derivatives of \(g_\pm\) alternate in sign.
+Indeed \(- (sg_\pm)'=g_\mp(s-1)\) gives
+\(s|g_\pm^{(n)}|=n|g_\pm^{(n-1)}|+|g_\mp^{(n-1)}(s-1)|\)
+off the explicit initial branches. For successive endpoints \(a,b\) of
+\[
+            2,\quad 3,\quad 4,\quad 4.5,\quad 5,\quad 5.5,\quad 6,\quad 7
+\]
+start the upper comparison at 3. Interpolate \(g_\pm\) and \(h_\pm\)
+by cubics \(P,Q\) with endpoint multiplicities \((2,2)\) and \((1,3)\),
+respectively, taking derivatives from inside the interval. The signs of
+the fourth derivatives in the Hermite remainder give \(g_\pm\ge P\),
+\(h_\pm\le Q\). Subtract from \(P-.36Q+.000014\) both zero and the
+corresponding affine bound above. At the endpoints and at interior roots
+of the quadratic derivative the smaller lower bounds exceed
+\(1.02\cdot10^{-6}\) in the upper sieve and \(8.1\cdot10^{-7}\) in the
+lower. At 7 one also obtains \(.36h_\pm(7)<.00000572\); \(h_\pm\)
+decrease thereafter.
+
+For the endpoint arithmetic put \(v=(s-j-1)_+\) and
+\(w_j=(\sqrt{1+v}-1)/(\sqrt{1+v}+1)\).
+In \(sF(s)/(2e^\gamma)\) sum the even ranks, including the constant
+rank zero. In \(sf(s)/(2e^\gamma)\) sum the odd ranks. Rank \(j>0\) is
+\[
+ \sum_{n\ge j} w_j^n
+ \sum_{0=n_0<n_1<\cdots<n_j=n}
+ \prod_{i=1}^j\frac{2(1-\cos((n_i-n_{i-1})\theta_i))}{n_i},
+ \qquad \cos\theta_i=1-2/i .
+\]
+Indeed \(j+v=j(1-2w\cos\theta_j+w^2)/(1-w)^2\),
+so each delay integration \(dv/(j+v)\) has coefficient
+\(2(1-\cos(k\theta_j))\) at \(w^{k-1}dw\).
+Induction in \(j\) bounds every rank-\(j\) coefficient between zero and
+\(4^j\). Sum through \(n=22\) with remainder at most
+\(4^jw_j^{23}/(1-w_j)\). The multiple-angle cosines are rational.
+Use \(3.562144835<2e^\gamma<3.562144837\).
+
+Finally split the ordered rejection integrals at the largest label.
+For the deviations divided by \(T\), the \(T\)-derivative at fixed \(C\)
+is the opposite deviation at \((C-T,T)\) divided by \(T^2\), except
+on the rejected upper branch \(3T\ge C\), where it equals \(1/T^2\).
+The disjoint prime boxes lie in these integrals by \(J_p\,dt/t^2\le dt/t\)
+on all preceding labels. The functions \(g_\pm(C/T)/T\) solve the same
+equations, and their \(C\)-derivatives \(-h_\pm(C/T)/T^2\) solve the
+homogeneous equations, continuous at \(C=3T\) since \(f(2)=0\).
+Adding \(.000014T\) gives a supersolution. Positive integration from
+\(T=1\) proves the result.
+\end{proof}

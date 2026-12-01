@@ -1,0 +1,146 @@
+{
+  "normalization": "(N/6)*V_N(N^(3/32))",
+  "physical_parameters": {
+    "a": "3/32",
+    "theta": "19/40",
+    "d": "21/80",
+    "c": "31/96",
+    "b": "65/192",
+    "radius_multiplier": "73/50"
+  },
+  "hypothesis": "Dirichlet GRH as in the main manuscript",
+  "quantity": "complete ordinary lower bound on each closed interval, before the switched price",
+  "missing_prime_refund": "additional 1/2 * sum 1/(q-1) over q|N with N^(3/32)<q<=N^(21/80)",
+  "deletion": "the normalized all-prime coefficients also price the virtual deletion by projection to the principal characters at missing primes",
+  "rounding": "downward to 12 decimal places from the directed arithmetic lower endpoint",
+  "source": "r015-one-middle.py:box(left,right)",
+  "replay": "python -B r015-one-middle.py --json",
+  "refined_source": "r015-one-middle-main.py:certified_subbox(left,right)",
+  "rows": [
+    {
+      "left": 65,
+      "right": 66,
+      "ordinary_lower": "0.211091413467"
+    },
+    {
+      "left": 66,
+      "right": 67,
+      "ordinary_lower": "0.211903246799"
+    },
+    {
+      "left": 67,
+      "right": 68,
+      "ordinary_lower": "0.212441637804"
+    },
+    {
+      "left": 68,
+      "right": 69,
+      "ordinary_lower": "0.211574089164"
+    },
+    {
+      "left": 69,
+      "right": 70,
+      "ordinary_lower": "0.212498974517"
+    },
+    {
+      "left": 70,
+      "right": 71,
+      "ordinary_lower": "0.212482373272"
+    },
+    {
+      "left": 71,
+      "right": 72,
+      "ordinary_lower": "0.212028189969"
+    },
+    {
+      "left": 72,
+      "right": 73,
+      "ordinary_lower": "0.211975839505"
+    },
+    {
+      "left": 73,
+      "right": 74,
+      "ordinary_lower": "0.212685161599"
+    },
+    {
+      "left": 74,
+      "right": 75,
+      "ordinary_lower": "0.212363747720"
+    },
+    {
+      "left": 75,
+      "right": 76,
+      "ordinary_lower": "0.212275172245"
+    },
+    {
+      "left": 76,
+      "right": 77,
+      "ordinary_lower": "0.212311916826"
+    },
+    {
+      "left": 77,
+      "right": 78,
+      "ordinary_lower": "0.212255437208"
+    },
+    {
+      "left": 78,
+      "right": 79,
+      "ordinary_lower": "0.212489756974"
+    },
+    {
+      "left": 79,
+      "right": 80,
+      "ordinary_lower": "0.212845348104"
+    },
+    {
+      "left": 80,
+      "right": 81,
+      "ordinary_lower": "0.212649466826"
+    },
+    {
+      "left": 81,
+      "right": 82,
+      "ordinary_lower": "0.212504950319"
+    },
+    {
+      "left": 82,
+      "right": 83,
+      "ordinary_lower": "0.212493299586"
+    },
+    {
+      "left": 83,
+      "right": 84,
+      "ordinary_lower": "0.212364394832"
+    },
+    {
+      "left": 84,
+      "right": 85,
+      "ordinary_lower": "0.211899548359"
+    },
+    {
+      "left": 85,
+      "right": 86,
+      "ordinary_lower": "0.212156181880"
+    },
+    {
+      "left": 86,
+      "right": 87,
+      "ordinary_lower": "0.212436118397"
+    },
+    {
+      "left": 87,
+      "right": 88,
+      "ordinary_lower": "0.212289198709"
+    },
+    {
+      "left": 88,
+      "right": 89,
+      "ordinary_lower": "0.212333548068"
+    },
+    {
+      "left": 89,
+      "right": 90,
+      "ordinary_lower": "0.212182633797"
+    }
+  ]
+}

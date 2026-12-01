@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "range": [
+    "42.83",
+    "50"
+  ],
+  "units": "(N/6) V_N(exp(3L/32))",
+  "physical": "R014 Rosser at theta=19/40 and a=3/32, marked through 21/80, high ordinary Selberg radius 1.46*N^(1/4)/(sqrt(q*L)), ramp from 31/96 to 65/192",
+  "missing_outer_refund": "add (1/2) sum_{exp(3L/32)<q<=R,q|N} 1/(q-1) for R<exp(21L/80); reserved for switched missing-prime compensation",
+  "method": "r015-one-ordinary-positive.py, exact prime counts, 16 equal-probability last-label strata, directed interval arithmetic",
+  "bins": 96,
+  "strata": 16,
+  "ordinary_min": "0.2378211437",
+  "rows": [
+    {
+      "left": "42.83",
+      "right": "42.95",
+      "ordinary_lower": "0.2396087326"
+    },
+    {
+      "left": "42.95",
+      "right": "43.07",
+      "ordinary_lower": "0.2393328116"
+    },
+    {
+      "left": "43.07",
+      "right": "43.19",
+      "ordinary_lower": "0.2392516521"
+    },
+    {
+      "left": "43.19",
+      "right": "43.31",
+      "ordinary_lower": "0.2390369127"
+    },
+    {
+      "left": "43.31",
+      "right": "43.43",
+      "ordinary_lower": "0.2389295655"
+    },
+    {
+      "left": "43.43",
+      "right": "43.55",
+      "ordinary_lower": "0.2385599995"
+    },
+    {
+      "left": "43.55",
+      "right": "43.67",
+      "ordinary_lower": "0.2401237281"
+    },
+    {
+      "left": "43.67",
+      "right": "43.79",
+      "ordinary_lower": "0.2400488753"
+    },
+    {
+      "left": "43.79",
+      "right": "43.91",
+      "ordinary_lower": "0.2397798035"
+    },
+    {
+      "left": "43.91",
+      "right": "44.03",
+      "ordinary_lower": "0.2411031264"
+    },
+    {
+      "left": "44.03",
+      "right": "44.15",
+      "ordinary_lower": "0.2410073755"
+    },
+    {
+      "left": "44.15",
+      "right": "44.27",
+      "ordinary_lower": "0.2408023797"
+    },
+    {
+      "left": "44.27",
+      "right": "44.39",
+      "ordinary_lower": "0.2406453863"
+    },
+    {
+      "left": "44.39",
+      "right": "44.51",
+      "ordinary_lower": "0.2403917229"
+    },
+    {
+      "left": "44.51",
+      "right": "44.63",
+      "ordinary_lower": "0.2401383277"
+    },
+    {
+      "left": "44.63",
+      "right": "44.75",
+      "ordinary_lower": "0.2398781807"
+    },
+    {
+      "left": "44.75",
+      "right": "44.87",
+      "ordinary_lower": "0.2396403536"
+    },
+    {
+      "left": "44.87",
+      "right": "44.99",
+      "ordinary_lower": "0.2408814084"
+    },
+    {
+      "left": "44.99",
+      "right": "45.11",
+      "ordinary_lower": "0.2405771022"
+    },
+    {
+      "left": "45.11",
+      "right": "45.23",
+      "ordinary_lower": "0.2404296992"
+    },
+    {
+      "left": "45.23",
+      "right": "45.35",
+      "ordinary_lower": "0.2401557151"
+    },
+    {
+      "left": "45.35",
+      "right": "45.47",
+      "ordinary_lower": "0.2397935967"
+    },
+    {
+      "left": "45.47",
+      "right": "45.59",
+      "ordinary_lower": "0.2410280376"
+    },
+    {
+      "left": "45.59",
+      "right": "45.71",
+      "ordinary_lower": "0.2408389076"
+    },
+    {
+      "left": "45.71",
+      "right": "45.83",
+      "ordinary_lower": "0.2405353453"
+    },
+    {
+      "left": "45.83",
+      "right": "45.95",
+      "ordinary_lower": "0.2414620475"
+    },
+    {
+      "left": "45.95",
+      "right": "46.07",
+      "ordinary_lower": "0.2412771921"
+    },
+    {
+      "left": "46.07",
+      "right": "46.19",
+      "ordinary_lower": "0.2410189916"
+    },
+    {
+      "left": "46.19",
+      "right": "46.31",
+      "ordinary_lower": "0.2407756231"
+    },
+    {
+      "left": "46.31",
+      "right": "46.43",
+      "ordinary_lower": "0.2405510406"
+    },
+    {
+      "left": "46.43",
+      "right": "46.55",
+      "ordinary_lower": "0.2402852951"
+    },
+    {
+      "left": "46.55",
+      "right": "46.67",
+      "ordinary_lower": "0.2399647686"
+    },
+    {
+      "left": "46.67",
+      "right": "46.79",
+      "ordinary_lower": "0.2409228581"
+    },
+    {
+      "left": "46.79",
+      "right": "46.91",
+      "ordinary_lower": "0.2407017231"
+    },
+    {
+      "left": "46.91",
+      "right": "47.03",
+      "ordinary_lower": "0.2403397369"
+    },
+    {
+      "left": "47.03",
+      "right": "47.15",
+      "ordinary_lower": "0.2401831678"
+    },
+    {
+      "left": "47.15",
+      "right": "47.27",
+      "ordinary_lower": "0.2408824440"
+    },
+    {
+      "left": "47.27",
+      "right": "47.39",
+      "ordinary_lower": "0.2406337211"
+    },
+    {
+      "left": "47.39",
+      "right": "47.51",
+      "ordinary_lower": "0.2404076021"
+    },
+    {
+      "left": "47.51",
+      "right": "47.63",
+      "ordinary_lower": "0.2400820908"
+    },
+    {
+      "left": "47.63",
+      "right": "47.75",
+      "ordinary_lower": "0.2398371631"
+    },
+    {
+      "left": "47.75",
+      "right": "47.87",
+      "ordinary_lower": "0.2395090077"
+    },
+    {
+      "left": "47.87",
+      "right": "47.99",
+      "ordinary_lower": "0.2392277117"
+    },
+    {
+      "left": "47.99",
+      "right": "48.11",
+      "ordinary_lower": "0.2400525828"
+    },
+    {
+      "left": "48.11",
+      "right": "48.23",
+      "ordinary_lower": "0.2397727903"
+    },
+    {
+      "left": "48.23",
+      "right": "48.35",
+      "ordinary_lower": "0.2393891117"
+    },
+    {
+      "left": "48.35",
+      "right": "48.47",
+      "ordinary_lower": "0.2391180274"
+    },
+    {
+      "left": "48.47",
+      "right": "48.59",
+      "ordinary_lower": "0.2387900521"
+    },
+    {
+      "left": "48.59",
+      "right": "48.71",
+      "ordinary_lower": "0.2384369816"
+    },
+    {
+      "left": "48.71",
+      "right": "48.83",
+      "ordinary_lower": "0.2380783430"
+    },
+    {
+      "left": "48.83",
+      "right": "48.95",
+      "ordinary_lower": "0.2389483841"
+    },
+    {
+      "left": "48.95",
+      "right": "49.07",
+      "ordinary_lower": "0.2385615825"
+    },
+    {
+      "left": "49.07",
+      "right": "49.19",
+      "ordinary_lower": "0.2382232521"
+    },
+    {
+      "left": "49.19",
+      "right": "49.31",
+      "ordinary_lower": "0.2378211437"
+    },
+    {
+      "left": "49.31",
+      "right": "49.43",
+      "ordinary_lower": "0.2386276742"
+    },
+    {
+      "left": "49.43",
+      "right": "49.55",
+      "ordinary_lower": "0.2382330940"
+    },
+    {
+      "left": "49.55",
+      "right": "49.67",
+      "ordinary_lower": "0.2390070778"
+    },
+    {
+      "left": "49.67",
+      "right": "49.79",
+      "ordinary_lower": "0.2386181498"
+    },
+    {
+      "left": "49.79",
+      "right": "49.91",
+      "ordinary_lower": "0.2382839843"
+    },
+    {
+      "left": "49.91",
+      "right": "50.00",
+      "ordinary_lower": "0.2407045728"
+    }
+  ]
+}

@@ -1,0 +1,1697 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\DeclareMathOperator{\li}{li}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\Large A proof for the finite range of the Chen sieve}\\[3pt]
+{\small Independent research draft}
+\end{center}
+
+Let \(N\) be even. Assume that all nontrivial zeros of the primitive
+Dirichlet \(L\)-functions, including the Riemann zeta function, have real
+part \(1/2\). For \(42.83\le\log N\le4600\) the desired conclusion is the
+existence of a prime \(p\) such that \(N-p\) is prime or a product of two
+distinct primes. We compare a lower bound for the ordinary sieve with an
+upper bound for the switched sum. References to Appendix A are to the
+34-page manuscript.
+
+\paragraph{Why strict positivity suffices.}
+For a sifted squarefree \(m=N-n>1\), let \(h(p)\) be the long-prime weight.
+In the lower range it is the indicator of \(p>N^\beta\); in the upper
+range it rises linearly from 0 to 1 between \(N^{31/96}\) and \(N^{65/192}\)
+in the variable \(\log p\). Deduct \((1-h(p))/2\) for each \(p\mid m\)
+and deduct
+\[
+ \frac14\sum_{qrs=m}(1-h(q)/3)h(r)h(s)
+\]
+over ordered triples of distinct primes. For three prime factors, the
+remaining coefficient is exactly \(-\prod_{p\mid m}(1-h(p))/2\), by
+expanding the six terms. For four or more factors at least two have
+\(h(p)=0\): in the lower range \(3\beta>1\), and in the upper range all
+factors exceed \(N^{3/32}\) and \(3(31/96)+3/32>1\).
+For one or two factors the coefficient is at most 1. The square, unit and
+proper-prime-power deductions remove the other possible positive
+contributions to the sum weighted by \(\Lambda(n)(n/N)(1-n/N)\).
+Thus a positive lower bound supplies the required representation.
+
+\subsection*{The finite ordinary weights}
+\paragraph{Ordinary weights and their prices.}
+Write \(g_p=1/(p-1)\), \(s_p=1-g_p\) and
+\(V(x)=\prod_{3\le p\le x}s_p\), with products over primes.
+After an exact head, a row with successive disjoint blocks \(U,T\)
+and digits \(d_0\ldots d_J\) assigns to \(i,j\) hits the weight
+\[
+ \sum_{k=0}^{J}(-1)^k\binom jk\sum_{t=0}^{d_k}(-1)^t\binom it .
+\]
+All upper rows have \(J\) even and \(d_k\equiv k\bmod2\). For \(i>0\)
+the inner sum equals \((-1)^{d_k}\binom{i-1}{d_k}\), so each outer
+summand is nonnegative. At \(i=0\) this is the ordinary upper
+Bonferroni weight on \(T\). The lower root has the one block
+\((h_0,c]\) and degree five. Omit primes dividing \(N\) in the actual
+weights.
+
+Let \(P(v)=\sum_D\prod_{p\in D}v_p\), over tail subsets with \(j\le J\)
+outer primes and at most \(d_j\) inner primes. With exact head through \(H\),
+the principal coefficient is \(M=V(H)P(-g)\).
+Bound \(\sum_{p\in U\cup T}g_p\) by the prime-block estimate below and cap the
+bound \(\lambda\) at \(1.81\). Indeed every tail lies in \(5<p\le65536\),
+where Rosser--Schoenfeld's Theorem~20 and
+\(\sum_{n\ge7}1/[n(n-1)]=1/6\) give total mass at most
+\(\log\log65536+.26157+2/(256\log65536)-1/2-1/3-1/5+1/6<1.81\).
+Take \(\eta=\min(1,2/\lambda-1)\), with \(\eta=1\) for an empty tail.
+Upper bounds for the absolute character mass and its log-conductor moment
+are the value and derivative at zero of
+\begin{equation}\label{eq:finite-block-character-pair}
+ V(H)\prod_{3\le p\le H}(1+p^t)\,P\bigl(s_p p^t-\eta g_p\bigr).
+\end{equation}
+Indeed, fix a tail conductor \(C\) and write
+\(F(z)=\sum_{D\supseteq C}\prod_{p\in D\setminus C}(-zg_p)=\sum_j(-z)^jQ_j\).
+Downward closure gives \((j+1)Q_{j+1}\le\lambda Q_j\).
+In \(F(\eta)-F(1)\) pair degrees \(1,2\), then \(3,4\), and so on,
+using \(1-\eta^{j+1}\le(1+\eta)(1-\eta^j)\) for \(j\ge1\).
+In \(F(\eta)+F(1)\) pair \(0,1\), then \(2,3\), and so on.
+Both sums are nonnegative since \((1+\eta)\lambda\le2\).
+Thus \(F(\eta)\ge|F(1)|\); summing against \(\prod_{p\in C}s_p p^t\)
+gives the bound separately at each conductor. Taking \(\eta=0\) gives
+the switched bound for arbitrary nonnegative marks. The expectation
+divided by survival sums nonnegative hit weights times products of
+\(g_p/s_p\), so the normalized upper principal cost and lower root loss
+increase with the active prime set. In the absolute bound keep the full-set
+\(\eta\) fixed: restoring a tail prime adds terms with nonnegative value and
+derivative at zero, and restoring a head prime increases the normalized product.
+A missing \(q\mid N,\ z<q\le y\), returns at least \(g_q/2\).
+
+% Replaces the low ordinary physical table and the eighteen raw moment rows.
+% Companion fragments are the two-node Hermite pricing lemma and direct ordinary Abel lemma.
+\begingroup\small
+\paragraph{Prime prefixes and ordinary weights.}
+Let \(c\) be the last prime through \(e^Z\). Keep the forty odd primes through 179 directly.
+At each of \(359,383,587,641,661,941,2213,2971\), the count and
+reciprocal sum through \(x\) are, respectively, the cases \(j=0,1\) of
+\[
+ \sum_{d\mid30030}\frac{\mu(d)}{d^j}
+      \sum_{k\le x/d}\frac1{k^j}-1+\sum_{p\le13}\frac1{p^j}
+ -\sum_{17\le p\le\sqrt{x}}\frac1{p^j}
+       \sum_{p\le q\le x/p}\frac1{q^j}.
+\]
+Indeed every composite unit remaining after the six-prime sieve is
+\(pq\) with \(17\le p\le q\le2971/17<179\), since \(17^3>2971\).
+For a prefix above 179 subtract the value at 179. Enclose its
+reciprocal sum \(s\) by \([a,a+2]10^{-8}\), where
+\(a=\lfloor10^8s-1/3\rfloor\).
+
+For a cutoff \(c\), let \([x]\) denote the nearest member of the forty
+odd primes through 179, these eight endpoints, 5500 and \(c\),
+retaining only members at most \(c\). Write \([x]_p\) when only the
+forty small primes at most \(c\) are eligible. Ties go to the smaller
+member. For \(0\le j\le28\) put \(t=8(3/2)^j,\ T=[\min(t,c)]\).
+The following two lines give the inner endpoint, head and digits of each
+upper weight. An identical weight need be used only once.
+\[
+\begin{array}{c|ccc}
+ j&I&H&d_0d_1d_2\\\hline
+ 0,\ldots,9&\min(T,[\sqrt t+5])&\min(I,[2\sqrt I+1/2]_p)&430\\
+ 10,\ldots,28&\min(T,[\sqrt t])&\min(I,[19\sqrt I/20]_p)&632
+\end{array}
+\]
+The respective blocks are \((H,I]\) and \((I,T]\). The lower root has
+degree five. 
+
+{\centering\scriptsize\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}rrrrrr@{\quad}rr@{\quad}rr@{\quad}r@{}}
+\(l\)&\(r\)&\(Z\)&\(\beta\)&\(c\)&head&\multicolumn{2}{c}{ordinary lower}&\multicolumn{2}{c}{switched upper}&net lower\\\hline
+42.83&52&4.45&\(7/20\)&83&7&.1840577563&.1924713643&.1794123391&.1891555328&.0003395833\\
+52&60&5.19&\(7/20\)&179&7&.1732238410&.1846012784&.1652801448&.1807040846&.0018353635\\
+60&68&5.89&\(7/20\)&359&7&.1792943212&.1777243289&.1729471858&.1731508663&.0037156345\\
+68&73&6.50&\(7/20\)&661&17&.1714792823&.1740727920&.1601431314&.1720823269&.0015286900\\
+73&80&6.85&\(7/20\)&941&23&.1731676201&.1750726184&.1589333560&.1740974484&.0006506379\\
+80&85&8&\(65/192\)&2971&13&.1941445754&.2011730384&.1902195675&.1994860555&.0015691501\\
+85&90&8&\(65/192\)&2971&23&.2018687083&.2016332687&.1944408735&.2009890317&.0005415119\\
+\end{tabular}\par}
+The last two rows use \((l,r)=(80,90)\) for the ordinary prime sum,
+and their displayed endpoints in the switched estimate.
+\endgroup
+% Replaces all of r009-low-hermite-lemma.tex. The analytic prime inputs for
+% endpoints above 2971 are retained in the shortened bridge paragraph.
+\begingroup\small
+\paragraph{Ordinary coefficients on a prime block.}
+In the finite-block character formula put \(g_p=1/(p-1)\). Both the
+degree-five lower root and the upper weights use coefficients of
+\(\prod_p(1+zv_p)\). Take \(v_p=g_p\) for the principal coefficient and
+\(v_p=1-dg_p+\epsilon(1-g_p)\log p\), \(d=1+\eta\), \(\epsilon^2=0\),
+for the absolute mass and its log-conductor moment. Multiply the factors
+through 179 directly. The head contributes \(V(H)\) to the principal
+term and \(2^{\#\{3\le p\le H\}}V(H)(1+\tfrac12\epsilon\sum_{3\le p\le H}\log p)\)
+to the absolute term.
+
+For the principal price take independent \(Y_p\sim{\rm Poisson}(-\log(1-g_p))\)
+at \(p>179\). The exact hits \({\bf1}_{Y_p>0}\) have mean \(g_p\).
+Replacing them by \(Y_p\) preserves every zero and increases the hit
+counts. The upper weight increases by the binomial formulas above:
+for \(i>0\) every term increases, and at \(i=0<j\) the weight is
+\(\binom{j-1}{2}\). The lower root at \(i>0\) is \(-\binom{i-1}{5}\).
+Hence use \(\exp(z\sum_p-\log(1-g_p))\) for these primes on each block,
+since \(\mathbb E\binom{Y}{j}=s^j/j!\) for \(Y\sim{\rm Poisson}(s)\).
+
+On each successive prefix interval \((x,y]\) set \(t=1/p\),
+\(\alpha=1/y,\ \beta=1/(x+1)\), and use its count \(n\) and
+sum \(s=\sum t\). For the convex function
+\(f(t)=\log((1-t)/(1-2t))\), Jensen's inequality and its chord give
+\[
+ n f(s/n)\ \le\ \sum f(t)\ \le\
+ n f(\alpha)+(s-n\alpha)\frac{f(\beta)-f(\alpha)}{\beta-\alpha}.
+\]
+Add the cell bounds. Above 2971 the additional mean lies between
+\(\sum g_p\) and \((1+1/5940)\sum g_p\) by the logarithmic series.
+Take the upper mean for the lower root. In each upper row take the
+larger endpoint value for the outer mean: its quadratic coefficient is
+half the expected nonnegative inner weight of degree \(d_2\).
+Enclose the inner mean directly.
+
+The same bounds for \(t/(1-t)\) and \(t^2/(1-t)\) give \(\sum g_p\)
+and \(\sum 1/[p(p-1)]\). Multiply the exact survival through 179 by
+the exponential of the negative remaining mean to obtain \(V(c)\).
+
+For \(v_p=1-dg_p+\epsilon(1-g_p)\log p\), the constant and marked
+parts of \([z^j]\prod(1+zv_p)\), \(1\le j\le n\), are at most
+\[
+ \binom nj m^j,\qquad \binom nj\frac jn m^{j-1}W,\qquad
+ m=1-dS/n,\quad S=\sum g_p,\quad W=\sum(1-g_p)\log p .
+\]
+Maclaurin gives the first bound. As \(p\) increases the mark increases
+and the degree-\((j-1)\) coefficient omitting \(p\) decreases. Reversed
+Chebyshev and Maclaurin give the second. Both bounds increase with
+\(n\) at fixed \(S,W\). For \(W\), split at the eight prefixes and on each \((u,v]\) sum
+\(\log p\le\log v-(u+1)(1/p-1/v)\), which follows from
+\(\log(v/p)\ge1-p/v\). Multiply the small and remaining polynomials
+before applying the finite-block formula.
+
+\endgroup
+
+% Use with the finite-block character formula, the local two-moment estimates,
+% the physical ordinary shapes and the lower-range switched radial estimate.
+\begingroup\small
+\subsection*{Direct ordinary estimates on the six lower intervals}
+Use the quadratic weight and the normalization \((N/6)V_N(e^Z)\).
+Fix a row \(l\le L=\log N\le r\) of the table of ordinary weights.
+Let \(c\) be the last prime through \(e^Z\), and write
+\(V(c)=\prod_{3\le p\le c}(1-1/(p-1))\). After the exact head the
+lower root uses \(\sum_{k=0}^5(-1)^k\binom ik\) on \(i\) hits. Denote
+its principal lower bound and absolute log-conductor moment upper bound
+by \(M_*,C_*\). For the upper weights take the principal,
+absolute and log-conductor upper bounds \(M_i,A_i,C_i\), \(0\le i\le m\),
+of the finite-block formula. Round all three upper prices by
+\(x\mapsto10^{-6}(1+\lfloor10^6x+1/3\rfloor)\).
+\paragraph{Ordinary weights and their marked-prime sum.}
+Use the indicated indices \(j\) of the geometric family, in decreasing
+order. Each central interval of indices omits 22 and 24.
+\[
+\begin{array}{r|l@{\qquad}r|l}
+l& j&l& j\\\hline
+42.83&10,8,6,4,3,2,1&90&[7,26]\\
+52&14,10,8,6,4,2&95.5&[7,27]\\
+60&14,10,9,7,5,3,2&100.5&[8,28]\\
+68&17,11,9,7,5,3&105&[8,28]\\
+73&21,18,16,14,12,11,\ldots,4&&\\
+80&23,20,17,14,12,11,\ldots,6&&
+\end{array}
+\]
+Index the resulting prices by \(i=0,\ldots,m\). Direct substitution gives
+increasing \(M_i\) and decreasing \(A_i,C_i\). Put \(\sigma=50/193\), \(H_L=6\sigma
+e^{-L/2}\), \(y=e^{\beta L}\). For \(i<m\), clip
+\[
+ \frac{M_{i+1}-M_i}
+ {H_l[(l+r)(A_i-A_{i+1})/8+C_i-C_{i+1}]}
+\]
+to \([c,\exp(\beta r-(r-l)/2)]\) and call the result \(x_i\).
+The \(x_i\) are nondecreasing. Put \(q_i=e^{(L-l)/2}x_i\) for
+\(i<m\), \(q_m=y\), and \(A_{m+1}=C_{m+1}=0\).
+For the full sum of \(1/(q-1)\) from \(c\) to \(y\) use the reciprocal-prime estimate below.
+Here \(S(c)^+=.002584-\sum_{71<p\le c}1/[p(p-1)]\) and
+\(D(c)^-=\sum_{p\le c}p^{-1}-\log\log c-.261497213\).
+Put \(E_y=2e^{-\beta l/2}/(\beta l)\), increased to its maximum with
+\(.12(18.42)e^{-9.21}\) if \(\beta r>18.42\); on the last row
+use \(.12\beta l e^{-\beta l/2}\). These are the Rosser--Schoenfeld
+and Appendix~A.1 bounds at the terminal endpoint. The number .002584
+bounds \((73/72)[\zeta(2)\prod_{p\le71}(1-p^{-2})-1]\).
+\paragraph{The sum over marked primes.}
+Set \(q_{-1}=c\). For \(q_{i-1}<q\le q_i\) use upper weight \(i\).
+Its charge before the half weight is
+\(M_i/(q-1)+H_L(A_i\log q+C_i)\).
+Summing the increases of \(M_i\) over \(q_i<q\le y\) and the decreases
+of \(A_i,C_i\) over \(c<q\le q_i\) gives the following upper bound,
+including the lower root:
+\[
+\begin{aligned}
+ &M_0\{\log(\beta L/\log c)+S(c)^+-D(c)^-+E_y\}\\
+ &+\sum_{i<m}\frac{M_{i+1}-M_i}{1-1/x_i}
+       \left\{\log\frac{\beta L}{\log q_i}+\max(E_y,.0000106)\right\}\\
+ &+H_L\sum_{i=0}^m q_i\left\{ A_i-A_{i+1}
+   +(C_i-C_{i+1})\left(\frac1{\log q_i}
+                      +\frac{3}{2\log^2q_i}\right)\right\}\\
+ &+H_L[2C_*-A_0\vartheta(c)-C_0\pi(c)]_+ .
+\end{aligned}
+\]
+Indeed \(q/(q-1)\le(1-1/x_i)^{-1}\) for \(q>q_i\).
+Up to \(q_i=10^8\), Rosser--Schoenfeld's Theorem~20 gives
+\(\sum_{p\le q_i}1/p\ge\log\log q_i+B_1\).
+Above \(10^8\), integrate \(1/(t\log t)\) against
+\(d(\vartheta(t)-t)\) from \(q_i\) to \(y\).
+B\"uthe's Theorem~2 gives \(0\le t-\vartheta(t)\le1.95\sqrt t\)
+there, so the excess over
+\(\log(\log y/\log q_i)\) is at most
+\(1.95/(\sqrt{q_i}\log q_i)<.0000106\).
+The spectral sum uses \(\vartheta(q_i)\le q_i\) and
+\(\pi(x)\le (x/\log x)(1+3/(2\log x))\) (Rosser--Schoenfeld, (3.2)).
+The first bound holds through \(10^{19}\), which exceeds all \(q_i\).
+On the lower rows add 1 to the given odd-prime count at \(c\).
+
+For \(i<m\), \(H_Lq_i\) is constant and
+\(\log q_i=L/2+\log x_i-l/2\) has negative constant term.
+Hence \(-\log\log q_i\) and \((\log q_i)^{-j}\), \(j=1,2\),
+are convex in \(\log L\). The terminal terms are products of positive,
+decreasing convex functions there, since \((1/2-\beta)l>1\).
+The resulting ordinary lower bound is concave in \(\log L\).
+Bound \(\vartheta(c)\) from below by
+its exact values through \(\min(c,179)\), then use \(n\log(n/s)\)
+on a block with \(n\) primes and reciprocal sum at most \(s\), splitting
+at 661 on the last row. An omitted outer \(q\mid N\) returns at least
+\(1/[2(q-1)]\) for the switched sum, by the finite-block normalization.
+Subtract half of the total charge from the signed lower principal
+coefficient before dividing by \(V(c)\), and keep \(12e^{-L/2}\)
+and the prime-power restoration as bounded below.
+
+
+Under the Dirichlet zero hypothesis, (30) in Appendix~A charges
+\((50/193)\log f-1/16+(3/5){\bf1}_{f=1}\) per primitive conductor.
+The root principal coefficient is between zero and one after division
+by survival. The positive principal charge is at most
+\[
+ \frac35\left(1+\frac{M_m}{2V(c)}
+ [\log(\beta r/\log c)+S(c)^+-D(c)^-+E_y]\right)<2 .
+\]
+The low moduli have at most 13 prime factors and log modulus below 79.
+These bounds follow by adding
+the exact head, the selected degrees times the block log endpoints,
+and \(\beta r\) for an upper window. Write \(b=1+\#\{3\le p\le c\}\).
+Appendix~A.9 bounds the secondary charge by
+\(2+r(14+r/\log2+b)/4<5l^2+50l+100<e^{l/2}/16\).
+Here the pole and trivial-zero remainders are below 2 since
+\(1+(r+7+5( .6+85\cdot50/193))e^{-l}
+ +(r+7+4( .6+85\cdot50/193))e^{-2l}+2e^{-3l}<2\).
+This spends the negative constant in (30).
+Before expanding the physical half-weight, remove the prime-power
+chains with bases through \(c\). Their original weight per chain is
+at most \(r/4\), and the half-weight has absolute value at most
+\(1+r/(2Z)\). A marked \(q\nmid N\) cannot divide \(N-q^k\).
+Restoration costs at most
+\(6br(1+r/(2Z))e^{-l}/(4V(c))<1.90\cdot10^{-14}\),
+within the \(10^{-12}\) reserved on each row.
+
+\paragraph{Comparison with the switched sum.}
+Every switched upper bound is its chord in \(e^{-L/8}\).
+For each increasing ordinary pair its lower chord in \(\log L\) lies
+above its straight chord in \(L\). Write \(t=(L-l)/(r-l)\), \(v=(r-l)/8\).
+The lower difference before the square and restoration charges is
+\[
+ o_l+(o_r-o_l)t-s_l-(s_r-s_l)(1-e^{-vt})/(1-e^{-v}).
+\]
+Compare the endpoints and, if it belongs to \((0,1)\), the point where
+\(e^{vt}=v(s_r-s_l)/[(1-e^{-v})(o_r-o_l)]\). On \([60,68]\) and \([85,90]\) the ordinary chord decreases and the switched chord increases. Use their right endpoints on both rows.
+\endgroup
+% Insert after the finite ordinary weights and the estimates for the switched kernel.
+\begingroup
+\small
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\paragraph{The switched weight below 90.}
+Use the ordinary upper weight with digits 632, exact head through 13,
+and blocks \((13,M],(M,w]\). On the first five rows put
+\(M=\max(13,\lfloor(c+4)/8\rfloor)\) and take the largest
+\(w\in\{179,661,2213,2971,8000\}\) with \(9w^2\le c^3\).
+On the last two rows take \((M,w)=(179,2^{15}),(359,2^{16})\).
+In every case \(M\le c\le w<e^{.158l}\) and \(\sum_{13<p\le w}g_p<2\).
+For inner hit count \(i\) and outer hit count \(k\), the tail weight is
+\(B_6(i)-kB_3(i)+\binom{k}{2}B_2(i)\), where
+\(B_j(i)=\sum_{h=0}^j(-1)^h\binom ih\). Its upper bound property and
+divisor-closed support were proved for the ordinary weights.
+
+For the principal term evaluate \(B_j\) at the inner elementary
+symmetric functions of \(g_p\). With \(s=\sum_{M<p\le w}g_p\) and
+\(q=\sum_{M<p\le w}g_p^2\) the tail coefficient is
+\(B_6-sB_3+(s^2-q)B_2/2\). On every row \(B_3>s_+B_2\) and
+\(B_2\ge0\); insert the lower bounds for \(s,q\).
+The only inner block extending above 179 ends at 359. Multiply the
+factors \(1+z/(n-1)\) for \(179<n\le359,\ (n,30030)=1\), omitting
+\(289=17^2\) and \(323=17\cdot19\). This gives its exact last factor.
+For \(c>179\) use \(V(c)\ge V(179)\exp(-S_1-1.52S_2)\), where
+\(S_j=\sum_{179<p\le c}p^{-j}\). On each block \((x,y]\), the
+first-moment chord with \(f(t)=t^2\) gives
+\(S_1^2/n\le S_2\le(1/y+1/(x+1))S_1-n/[y(x+1)]\).
+Use the larger and smaller available counts, respectively. With
+\(d=1/(y-1),\ e=1/x\), the identities
+\(g_p=p^{-1}+(1+g_p)p^{-2}\) and \(g_p^2=(1+g_p)^2p^{-2}\)
+give bounds for \(s,q\) by substituting \(d\le g_p\le e\) on
+their right. The survival bound follows from
+\(-\log(1-g_p)\le1/p+1.52/p^2\) above 179.
+For the positive conductor sums apply the tilted marks in the radial
+estimate to the same three inner degrees.
+
+Beyond 2971 the only endpoints are \(8000,32768,65536\). At each
+endpoint \(x\), Rosser--Schoenfeld's Theorem~20 bounds the sum of
+\(1/p\) through \(x\) between \(\log\log x+.26149\) and
+\(\log\log x+.26157+2/(\sqrt x\log x)\).
+Dusart's Theorem~6.9 gives \(x/(\log x-1)\le\pi(x)\le
+x(1+1.2762/\log x)/\log x\), with the additional upper bound
+\(x/(\log x-1.1)\) at 65536. Use differences of these bounds and
+the eight prefixes in these first-moment and square bounds.
+\endgroup
+% Read with the finite sieve in the 34-page manuscript and the low-range
+% local coefficient estimates. Uses only amsmath and amssymb.
+\begingroup
+\small
+\subsection*{The two long prime sums for \(42.83\le\log N\le90\)}
+Use the Dirichlet zero hypothesis and the normalization \((N/6)V_N(e^Z)\).
+The successive switched endpoints are \(42.83,52,60,68,73,80,85,90\).
+Use the listed \(Z\), with \(\beta=7/20\) through 80 and \(\beta=65/192\) on the last two rows. Fix one row
+\(l\le L=\log N\le r\), and put \(Y=\beta L\), \(T=L-2Y\).
+A switched triple has one short prime \(q>e^Z\)
+and two ordered long primes above \(e^Y\), with coefficient \(1/4\).
+For \(x=q p_1p_2/N\in[0,1]\), Appendix~A.9 bounds its radial weight
+by \(W_L(x)=x(1-x)(1-\sum_{j=1}^4 x^j/(jL))\), using
+\(\log(1-x)\le-\sum_{j=1}^4x^j/j\). Apply this inequality to the
+nonnegative switched weight before expanding in characters. The unsifted principal
+summand in these units before division by the sieve product is
+\(3L F_L(L-\log(qp_1p_2))/(2qp_1p_2)\), where \(F_L(v)=e^{-v}W_L(e^{-v})\) for \(v\ge0\).
+Set \(F_L=0\) on the negative half-line. Its mass is at most \(1/6\),
+its maximum at most \(4/27\), and \(0\le F_L(v)\le e^{-2v}\).
+
+\paragraph{Replacing a long prime sum by an integral.}
+Write \(\rho(t)=.12t e^{-t/2}\), \(t_0=19\log 10\). On any interval
+of logarithms above \(t>\log1423\), the sum of \(1/p\) exceeds the
+integral of \(du/u\) by at most
+\[
+ \mathcal E(t)=
+ \begin{cases}1.95e^{-t/2}/t+2\rho(t_0),&t\le t_0,\\2\rho(t),&t>t_0.\end{cases}
+\]
+Indeed \(0<x-\vartheta(x)\le1.95\sqrt x\) through \(10^{19}\) in
+this range by \href{https://arxiv.org/pdf/1511.02032#page=2}{B\"uthe's
+Theorem~2}. In partial summation with the decreasing weight
+\(1/(x\log x)\), only the lower endpoint contributes a positive error.
+This also applies to a closed lower endpoint by a left limit. Above
+\(10^{19}\) use the two endpoint bounds from Appendix~A.1; split an
+interval crossing \(10^{19}\) there.
+
+The three positive factors of \(F_L(-\log w)\) have concave logarithms
+on \(0<w<1\).
+Each positive level set is thus an interval, also after substituting
+\(w=e^{u-v}\) and intersecting with the prime range. Integrating the
+interval estimate over the levels shows that replacing a long prime
+column by \(du/u\) costs at most \(4\mathcal E(t)/27\).
+
+For the seven switched rows let \(D_Z\) be the lower bound on
+\(\sum_{p\le e^Z}1/p-\log Z-.26157\) from the reciprocal table.
+Set \(t=\beta l-.1\); on the first five rows take
+\[
+ Q=\log\frac{(1-2\beta)r+.2}{Z}+\rho((1-2\beta)l+.2)-D_Z,\qquad
+ J=\log\frac{r-Z-t}{t}+2\rho(t).
+\]
+These bound the short reciprocal mass and each remaining long mass,
+respectively, by Appendix~A.1. For \(t\le30.37\) one has
+\(\mathcal E(t)\le2.4e^{-t/2}/t\). Replace the long columns successively,
+first at fixed values of the other primes and then at fixed values
+of the integrated variable. The lower ramps are averages of sharp
+gates in \([\beta L-.1,\beta L]\); their total mean displacement is
+\(.1\). Each unit of displacement costs at most \(1/(6t^2)\) by
+\(\int F_L\le1/6\). At each fixed short prime the error is at most
+\(K/q\), and its sum is at most \(KQ\), where
+\[
+ K=\frac{3r}{2}\left(\frac{8J}{27}\frac{2.4e^{-t/2}}t
+                           +\frac{.1}{6t^2}\right).
+\]
+On both rows from 80 onward take \(l=r=80\), \(J=1.2\) in \(K,Q\).
+Indeed \(J<1.2\) throughout that row on using the largest upper and
+smallest lower limit. At the variable length \(L\), \(Q(L)>1\)
+and \(Q'(L)\le1/L\), so \(Q(L)/L\) decreases. In \(LK(L)\)
+both \(L/(\beta L-.1)\) and \(Le^{-(\beta L-.1)/2}\) decrease.
+Thus both \(K\) and \(KQ\) are bounded at 80.
+\begin{lemma}[The radial integral]\label{lem:r009-common-radial}
+Put \(H(x)=2\log(1+x)/(2+x)\) for \(x>0\), zero otherwise. With gates
+\((\lambda_1,\lambda_2,\lambda_3)=(\alpha,\beta,\beta)\), let
+\[
+ B(\xi)=\frac1{4\beta}\int_\alpha^{\xi-2\beta}
+ H((\xi-2\beta-u)/\beta)\,\frac{du}{u},\qquad
+ D(\xi)=\frac14\sum_{\rm cyc}
+ \frac{\log\!\dfrac{(\xi-\lambda_i-\lambda_j)(\xi-\lambda_i-\lambda_k)}
+                         {\lambda_j\lambda_k}}{\xi-\lambda_i}.
+\]
+Take \(B=0\) on empty intervals. At \(h=\max(3/L,.04)\) the logarithms
+in \(D\) lie in \((0,3)\) throughout \([1-h,1]\) for the gates used
+below. With \(b_0\ge B(1)\), \(A=D(1)-b_0>0\),
+\(C=[(D(1)-D(1-h))/(2h)-A]_+/(1-h)\), and \(m=1-79/(105L)\), the
+integral of \(B(1-v/L)\) against \(6F_L(v)\,dv\) is at most
+\[
+ m\!\left[b_0-\frac A L(5/6-3e^{-2Lh}/2+2e^{-3Lh}/3)\right]
+   +\frac{19C}{18L^2}.
+\]
+The same bound holds after averaging \(B,D,b_0\) over the gates.
+\end{lemma}
+\begin{proof}
+Integrating two long logarithms at fixed sum gives \(H/\beta\).
+The three-log density is symmetric in the gates and homogeneous of
+degree \(-1\) in \(\xi,\lambda_1,\lambda_2,\lambda_3\). Euler's
+identity and the three boundary integrals give \((\xi B)'=D\).
+Each summand of \(D\) is concave: with \(s=\xi-\lambda_i\), twice
+differentiating gives a numerator at most \(6-2(1+1)-(1^2+1^2)=0\)
+over \(s^3\). Integrating its chord gives \(B(1-t)\le b_0-At+Ct^2\)
+for \(0\le t\le h\). Below \(1-h\) use monotonicity, since \(H\)
+increases up to \((1-\alpha-2\beta)/\beta<1\).
+Under \(6(e^{-2v}-e^{-3v})\,dv\), the quartic factor has mean \(m\)
+and increases together with \(\min(v,Lh)\). The latter has mean
+\(5/6-3e^{-2Lh}/2+2e^{-3Lh}/3\), and \(\mathbb Ev^2=19/18\).
+Nonnegative covariance gives the assertion.
+
+For the numerical value of \(b_0\) put \(j=1-2\beta,\ d=(j-\alpha)/(1-\alpha)\),
+\(J_0=\log(j/(j-d)),\ J_i=jJ_{i-1}-d^i/i\). Substitution of
+\(1-2\beta/(1-u)\) into \(B(1)\) and the series for \(\operatorname{arctanh}\)
+give \(b_0=J_1+J_3/3+J_5/[5(1-d^2)]\).
+\end{proof}
+\paragraph{The short-prime discrepancy below 90.}
+The sharp mass is \(\frac3{2\beta}\sum_{q>e^Z}q^{-1}\int_0^\infty
+F_L(v)H((T-\log q-v)/Y)\,dv\). Taking \(\alpha=Z/L\) gives the
+continuous bound of Lemma~\ref{lem:r009-common-radial}. Put \(x=(T-Z)/Y,\ u_0=8\log10\). The six tabulated \(D_Z\) are positive.
+Abel summation at the short gate adds at most
+\[
+ \frac m{4\beta}\left[
+ -D_ZH(x)\left(1-\frac1{T-Z}\right)
+ +\frac{4e^{-Z/2}[1+(2+x)/Y]}{YZ(1+x)^2}
+ +\frac{.24(u_0+2)e^{-u_0/2}}Y\right].
+\]
+The normalized radial mean is at most \(5/(6m)<1\); concavity of \(H\)
+gives \(H(x-v/Y)\ge H(x)(1-v/(T-Z))\).
+Up to \(u_0\) the positive discrepancy is at most \(2e^{-u/2}/u\)
+(Rosser--Schoenfeld, Theorem~20).
+Since \(H'(z)\le(1+z)^{-2}\), the chord of the latter on \([0,x]\) gives
+\(H'_+((T-u-v)/Y)\le1-k(T-u-v)\), with
+\(k=(2+x)/(Y(1+x)^2)\); use zero below the support.
+For \(u\ge Z\), after averaging in \(v\), division by \(u\) costs at most
+\(k+[1-k(T-1)]/Z=[1+(2+x)/Y]/[Z(1+x)^2]\), since \(Y>3Z,\ x<1\).
+Above \(u_0\) integrate \(\rho(u)/Y\). This proves the displayed bound
+for the sharp mass after multiplying the two continuous long columns.
+\paragraph{Local factors and nonprincipal characters.}
+Multiply the sharp mass plus \(KQ\) by the principal coefficient of the
+chosen physical weight divided by \(V(e^Z)\), with its exact head included.
+Write \(c\) for the last prime through \(e^Z\), and \(w\) for the largest
+sieve cutoff. A short prime \(q\) meeting the sieve can meet only an
+outer block. The upper weight lost by replacing its absent hit by the
+unit-group average is at most \(1/(q-1)\). Deleting that hit contributes
+at most \(B_3(i)\le1\) and subtracts nonnegative quadratic weights
+for all the other outer hits. Here \(B_j(i)=\sum_{k\le j}(-1)^k\binom ik\).
+Using \(\int F_L\le1/6\), pay the uniform collision bound
+\[
+ \frac1{V(e^Z)}\sum_{c<p\le w}\frac1{p(p-1)}
+ \left[\frac{H((1-2\beta-Z/r)/\beta)}{4\beta}+K\right].
+\]
+In the collision sum use \(1/[p(p-1)]=(1+g_p)/p^2\)
+on each prime block. All long primes in the ramps exceed \(w\). Setting the hit of a prime
+\(p\mid N\) to zero increases the nonnegative expectation by at most a
+factor \((1-g_p)^{-1}\), which cancels against \(V_N(e^Z)\) for \(p\le c\).
+If \(c<p\le w\) divides \(N\),
+its possible principal loss is paid by the ordinary refund \(1/(2(p-1))\) since
+the all-prime principal bound is below .204 on every row and
+\(\prod_{c<p\mid N}(1-g_p)^{-1}\le\exp(r/(Z(c-1)))<1.16\).
+Their product is below \(1/2\), and \(1-\prod(1-g_p)\le\sum g_p\),
+where \(g_p=1/(p-1)\).
+
+Divide \([Z/r,1-2\beta]\) at two thirds of its length. Each piece
+\((\xi,\eta]\) receives the physical primes \(Z<\log q\le T\) with
+\(\xi L<\log q\le\eta L\), so a common endpoint belongs to the left piece.
+Their reciprocal mass is at most
+\(\log(\eta/\xi)+.002\). Indeed \(\eta l>9.7\), and Appendix~A.1
+bounds the two endpoint errors in the upper direction by
+\(\max\{2e^{-9.7/2}/9.7,.000222\}+.000222<.002\).
+For either long prime use the log plateau
+\([\beta L,(1-\beta-\xi)L+.1]\) with lower and upper ramps of widths
+\(.1,1\). Both long primes of every physical triple lie on the plateau.
+Enlarge their ranges to all primes before expanding the nonnegative
+upper sieve. Each long prime exceeds every prime divisor of its modulus,
+so the induced and primitive characters agree on both long columns.
+\paragraph{A common Mellin bound.}
+At \(z=3/2+iy\) write \(K_j=[(z+j)(z+1+j)]^{-1}\). For \(S=\sum_{j=1}^4K_j/(jK_0)\), each ratio is a product of two
+points in the disk of diameter \([0,1]\), so \(\Re(uv)\ge(\Re u-|u|)/2\ge-1/8\).
+The first ratio has real part at least \(3/7\). Hence
+\(\Re S\ge3/7-13/96>.29,\ |S|\le25/12\), and \(|1-S/L|\le1\).
+Squaring shows that \(|K_0|\le(8/13)/(y^2+3)+(5/13)/(y^2+25/4)\).
+The positive majorant has mass \((1+4/\sqrt3)/13<.25457\) in \(dy/(2\pi)\).
+
+For either denominator \(d=\sqrt3,5/2\), let
+\(z_d=\tfrac12\log(1+y^2/d^2)\), so \(4+|y|\le4.72e^{z_d}\).
+For \(0\le t<1\), integrate \(-\partial_w z_w\) using \(z_d-z_w\le\log(w/d)\):
+\[
+ \frac{e^{tz_d}}{y^2+d^2}\le\frac1{y^2+d^2}
+       +t\int_d^\infty\frac{(w/d)^t}{w(y^2+w^2)}\,dw .
+\]
+For a column bounded by \(C_*+\sum_\gamma E(y-\gamma)\), write
+\(J=\int E(x)\,dx/(2\pi)\) and take
+\(Q\ge C_*+\int E(x)[\ell+.2+\log(4+|x|)]\,dx/(2\pi)\), \(\log f\le\ell\).
+After inserting the column, the displayed integral in \(dy/(2\pi)\)
+is at most \([Q/(1-t)+tJ/(1-t)^2]/(2d)\). Indeed after setting
+\(x=y-\gamma\), (25) at height \(-x\) bounds
+\(\sum_\gamma 2w/[w^2+(x+\gamma)^2]\) by
+\(\ell+.2+\log(4+|x|)+\log(w/d)\). The proof of (25) extends to every
+\(w\ge d\): its zeta and inverse-square errors decrease, and the gamma
+argument has modulus at most \(w+1.5+|x|\le(w/d)(4+|x|)\).
+Use \(-\zeta'/\zeta(2)<.58\) and integrate in \(w\) by Tonelli,
+including \(t=0\). Without a column the bound is \(1/[2d(1-t)]\).
+Also the average of \(\log(4+|y|)\) against the normalized denominator
+is at most \(\log9.44\), by \(y=d\tan\phi\) and the mean of
+\(-\log\cos\phi\) on \([0,\pi/2]\).
+
+For a log hat on \([u,B+e_2]\) with plateau \([A,B]\) and ramps
+\(e_1,e_2\), apply (8) to the hat divided by its log coordinate. Its mass
+and two variations give \(E(y)=\min(H_0,C/|y|,D_2/y^2)\) with
+\[
+ H_0=\log(B/A)+e_1/(2u)+e_2/(2B),\quad C=2/A,\quad
+ D_2=2/(e_1u)+2/(e_2B)+2/A^2 .
+\]
+Here \(H_0D_2>C^2\) on the windows used below. Integrating the three
+branches gives \(J=(C/\pi)[2+\log(H_0D_2/C^2)]\); integration by parts
+beyond \(D_2/C\) gives \(Q=C_*+J[\ell+.2+\log(4+D_2/C)]+C/\pi\).
+For the pointwise long-column bound \(h+q[\log f+\log(4+|y|)]\),
+maximize \(E(y)(y^2+v^2)\) at \(C/H_0,D_2/C\) and use (25):
+\[
+ q=\frac{\max(H_0v^2+C^2/H_0,D_2+C^2v^2/D_2)}{2v},
+ \qquad h=C_*+qG_v .
+\]
+For the prime powers of degree at least three in \(C_*\), put \(P=e^{u/3}\).
+Up to \(P\) sum from the first power reaching \(e^u\) over at most
+\((P+3)/2\) primes. Above \(P\) sum from the cube over odd integers.
+The bound is \(e^{-u/6}\{(1+3/P)/[6(1-2^{-1/2})]
++(1+1/P)/[3(1-P^{-1/2})]\}\). The braces decrease and are below
+\(7/6\) from \(u=8.4\), and below 1 from \(u=13.9\).
+
+\paragraph{The finite-support conductor sum.}
+Freeze \(A=\beta l,\ B=(1-\beta-\xi)l+.1,\ u=A-.1>13.9\), taking
+\(e_1=.1,\ e_2=1\) and adding \(2/B^2\) to \(D_2\). The resulting
+bounds decrease to the right. Trivial zeros, squares and higher powers cost
+\(C_*=H_0e^{-u/2}/(1-e^{-2u})+
+\{\log((B+1)/u)+\rho(u/2)+\rho((B+1)/2)\}/2+e^{-u/6}\).
+Take \(v=\max(5/4,\sqrt{D_2/H_0})\),
+\(G_v=.2+\log^+((v+1.5)/4)\) by (25) and \(-\zeta'/\zeta(7/4)<.964\).
+The maximum defining \(q\) occurs at \(C/H_0\).
+
+Put \(k=9/(4l)\) and \(Q_0=Q|_{\ell=0}\).
+Fix \(f\) and divide the induced short-prime coefficients by their
+common bound before applying (19)--(21). Use Cauchy--Schwarz in the
+product of the positive two-denominator majorant and the primitive-character
+measure \(1/\varphi(f)\). After extracting the short harmonic mass, the short
+second moment costs \(D(f)[1+\tfrac12e^{\eta L}\prod_{p\mid f}
+(2p-3)/(p(p-2))]\) by odd-prime spacing \(2f\), where
+\(D(f)=\varphi^*(f)/\varphi(f)\). For each denominator in the long fourth
+moment, bound three factors by
+\([q/(ek)]^3 e^{3kh/q}f^{3k}4.72^{3k}e^{3kz_d}\).
+Integrate the fourth by the common bound at \(t=3k<1,\ Q=Q_0+J\log f\).
+Use \(x\le e^{kx}/(ek)\) at \(x=Q_0/J+\log f+3k/(1-3k)\).
+The fourth moment carries \(D(f)f^{4k}\). Taking the geometric mean,
+using \(\sqrt{1+x}\le1+\sqrt x\) and inserting the short mass, gives the charge
+\[
+\begin{aligned}
+ &\frac{3L V(13)e^{-L/2}}{2V(e^Z)}
+ \sqrt{\log(\eta/\xi)+.002}
+ \left[G_0(2k)+\frac{e^{\eta L/2}}{\sqrt2}G_{1/2}(2k)\right]\\
+ &\qquad{}\times\frac{.25457}{(ek)^2}
+ \left[\frac{q^3J\,4.72^{3k}}{1-3k}
+       \exp\{k(3h/q+Q_0/J+3k/(1-3k))\}\right]^{1/2}.
+\end{aligned}
+\]
+In the conductor sum let \(G_\sigma(s)\) be the exact head product
+\(\prod_{3\le p\le13}(1+t_p)\) times the sum over allowed tail supports
+of \(\prod(1-g_p)t_p\), less one. Here \(g_p=1/(p-1)\) and
+\[
+ t_p=p^s\left(\frac{2p-3}{p(p-2)}\right)^\sigma,
+ \qquad \sigma=0,\tfrac12 .
+\]
+Use all forty odd primes through 179 directly. On a larger block
+\((v,w]\) with at most \(N_+\) primes and reciprocal mass \(S\), the
+sum of its single marks for these two values of \(\sigma\) is at most
+\[
+ N_+w^s-\frac{w^s-v^s}{1/v-1/w}(S-N_+/w),\qquad
+ \sqrt2\,N_+^{1/2+s}S^{1/2-s},
+\]
+by the secant of \(y^{-s}\) and the concavity of \(y^{1/2-s}\),
+respectively. Insert the lower bound for \(S\) in the first formula and
+the upper bound in the second. For \(j\) distinct marks take the
+\(j\)th power of the bound divided by \(j!\).
+
+
+Omitting primes dividing \(N\) can only reduce the
+normalized head factor and the positive tail sum.
+This is the conductor bound \eqref{eq:finite-block-character-pair} with \(\eta=0\).
+\paragraph{Interpolation.}
+Use the physical sharp sum before applying the radial bound at the endpoints.
+For \(x=(T-\log q-v)/Y\) on its positive support one has
+\(x''=-2x'/L\), \(0\le Lx'\le(1-2\beta)/\beta\), and
+\(-H''/H'\le3.5\) on \([0,1]\). The latter follows from
+\((1+x/2)H''=-(1+x)^{-2}-H'\) and
+\((2+x)/(1+x)-\log(1+x)> .8\).
+Each row has \(l/8\ge2+3.5(1-2\beta)/\beta\), so
+\((\partial_L^2+\partial_L/8)H(x)\ge0\), including the positive
+derivative jump at zero. The same inequality holds for
+\(F_L=F_\infty-A(v)/L\), \(A(v)\ge0\), since \(L>16\).
+Both factors increase with \(L\). Their product, integrated against
+the fixed positive prime measure, is convex in \(e^{-L/8}\).
+On each of the seven intervals the spectral charge is a positive sum
+of \(Le^{-dL}\) with \(d\ge\beta\) and \(d(d-1/8)l>2d-1/8\).
+It is therefore convex in \(e^{-L/8}\) and the same upper chord covers
+the total with the constant collision and ramp charges.
+\endgroup
+% A standalone proof fragment. Requires amsmath and amssymb.
+\subsection*{Squares and endpoints}
+Write \(V(z)=\prod_{3\le p\le z}(p-2)/(p-1)\). At all the cutoffs
+\(e^{4.45}\le z<N^{1/5}\) in this proof, the remaining positive
+weight of a complement divisible by \(q^2\) is at most
+\((1+\mathbf1_{q>N^{31/96}})/2\). This follows from the half mark
+below the start of the ramp. In units of \((N/6)V_N(z)\), the
+square, unit, proper prime power and small endpoint \(n\le N^{1/4}\)
+deductions together are at most
+\[
+ \frac{(9/64)\min\{.00208,1.52/(z\log z)\}
+             +12N^{-3/10}+.22N^{-1/5}}{V(z)}.                 \tag{1}
+\]
+For \(z<q\le N^{1/5}\) use Appendix~A.9 and (30) modulo
+\(q^2\) with the four exact primes \(3,5,7,11\). Their product
+satisfies \(1155q^2<N^{.6}\). After division by \(V_N(z)\) the
+principal term is at most \(V(11)/(2V(z)q(q-1))\), also when some head
+primes divide \(N\). Here \(V(11)/2=9/64\). For \(z\ge157\), partial
+summation with \(x/\log x\le\pi(x)\le1.25506x/\log x\) gives
+\(\sum_{q>z}1/[q(q-1)]\le1.51012/[(z-1)\log z]<1.52/(z\log z)\).
+The other bound is
+\((85/84)[\zeta(2)\prod_{p\le83}(1-p^{-2})-1]<.00208\);
+at the only smaller cutoff, \(z=e^{4.45}\), this is the minimum.
+
+For \(q>N^{1/5}\), write \(N-n=q^2m\). Apart from small-base
+prime powers, \(m\) is odd and avoids \(0,N/q^2\) modulo each of
+the four head primes. Including coincident classes, the density
+divided by \(V_N(z)\) is at most \(9/[154V(z)]\).
+On each residue class the quadratic weight has sum at most its
+integral plus \(1/4\), by its interval level sets. Thus the main term
+times \(V(z)\) is at most
+\[
+ \frac{27}{616}\left(5+\frac{96}{31}N^{-(31/96-1/5)}\right)N^{-1/5}
+ <.22N^{-1/5};
+\]
+here \(\sum_{q>x}q^{-2}\le1.5/(x\log x)\) for \(x\ge N^{1/5}\),
+by partial summation. Inclusion--exclusion uses at most \(3^4\)
+residue classes per \(q\).
+
+For the small moduli the four head primes have absolute character
+mass at most 16 times the principal mass and mean log conductor at
+most \((\log1155)/2\); \(q^2\) adds at most \(2\log q\).
+Use \(\pi(N^{1/5})\le6.25N^{1/5}/L\) and
+\(\pi(\sqrt N)\le2.5\sqrt N/L\). Each small-base chain has weight
+at most \(L/4\) and at most \(L/(2\log z)\) square marks per term.
+The proper powers have at most \(\sqrt N\) bases. Thus the remaining
+error times \(V(z)N^{3/10}\) is bounded by
+\[
+ \begin{aligned}
+ &\frac{675}{8}\left\{\frac{20}{193}
+ +\frac{.6+(25/193)\log1155}{L}
+ +(3L+30+50/L)e^{-L/2}\right\}+\frac{1215}{4}e^{-L/5}\\
+ &\qquad+6\{(3L^2+L)e^{-7L/10}
+       +(L/4)(e^{-L/5}+e^{-.45L})\}<12 .
+ \end{aligned}
+\]
+Each term decreases from \(L=42.83\). For the six low ordinary rows
+(1) gives upper bounds
+\(.002249586,.001766029,.000857828,.000461775,.000324532,.000102725\).
+
+For \(C_2=\prod_{p>2}(1-(p-1)^{-2})\) put \(T=\zeta(2)\prod_{p\le23}(1-p^{-2})\)
+and \(U=\prod_{3\le p\le23}(1-(p-1)^{-2})\).
+For \(p>23\), the ratio of \(-\log(1-(p-1)^{-2})\) to
+\(-\log(1-p^{-2})\) lies between \(1\) and \(p/(p-2)\le12/11\).
+Hence \(2e^{-\gamma}C_2\ge2e^{-\gamma}U/T^{12/11}>.74100596\)
+and \(C_2\le U/T<.66039846\).
+\subsection*{The ordinary sieve from \(\log N=90\) to \(108\)}
+% Requires the eight-prefix ordinary shapes and the direct lower-range Abel estimate.
+\begingroup\small
+\paragraph{The same ordinary estimate from 90 to 108.}
+Put \(a=3/32,\ u=31/96,\ b=65/192\).
+Use cutoffs \(T=\lfloor e^{a(l+9(r-l)/20)}\rfloor\) on the four rows in the table. The right endpoints are the successive left endpoints and 108.
+Use the common upper weights with cutoff \(T\). The lower root has head 23 on the first two rows and 29 thereafter.
+Set \(h(x)=\min(1,\max(0,(x-u)/(b-u)))\).
+An outer prime \(q>T\) receives the mark \((1-h(\log q/L))/2\)
+and another half mark if \(q\le N^a\). A sifted complementary integer
+containing the latter prime receives a full mark. In the remaining
+positive triples all three primes exceed \(N^a\).
+In units of \(NV_N(N^a)/6\), the ordinary endpoints (including squares) and switched endpoints are
+\[
+\begin{array}{r|rrrr}
+ l&90&95.5&100.5&105\\\hline
+ T&5822&9547&14938&21382\\
+ O(l)>&.2084597746&.2075419191&.2043382371&.2038230242\\
+ O(r)>&.2064858322&.2043087257&.2029462231&.2021296913\\
+S(l)<&.2075923396&.2052702495&.2037621721&.2014919557\\
+S(r)<&.2052702495&.2037621721&.2027218061&.2011164466\\
+\end{array}
+\]
+% Replaces the entire 'Prime sums beyond 2971' paragraph of shared-analytic-bridge.tex.
+\paragraph{Prime sums beyond 2971.}
+For \(K=2971<X\le21382\), Rosser--Schoenfeld's Theorem~20 gives
+\(0<\sum_{p\le X}p^{-1}-\log\log X-B_1<\delta_X=2/(\sqrt X\log X)\). Thus \(\sum_{K<p\le X}g_p\)
+lies between
+\[
+ \log\log X+.261497210-\sum_{p\le K}1/p,\qquad
+ \log\log X+.261497213-\sum_{p\le K}1/p+\delta_X+1.52/(K\log K).
+\]
+Here the sums through \(K\) include 2. For a remaining block \((x,X]\)
+use Dusart's upper count and \(\vartheta(X)<X\) from
+\href{https://arxiv.org/pdf/1511.02032}{B\"uthe's Theorem~2} to get
+\[
+ n\le\left\lfloor \frac X{\log X}(1+1.2762/\log X)\right\rfloor-\pi(x),
+ \qquad W\le X-\vartheta(x).
+\]
+Use the direct Abel lower estimate for \(\vartheta(x)-\log2\).
+
+\paragraph{The outer prime.}
+Use the same sum with \(c=T,\ \beta=b,\ E_y=\rho(ul)\),
+\(S(T)^+=1.52/(T\log T)\), and \(D(T)^-=0\).
+B\"uthe's Theorem~2 gives \(\vartheta(T)\ge T-1.95\sqrt T\), and
+Dusart's Theorem~6.9, (6.5), gives \(\pi(T)\ge(T/\log T)(1+1/\log T)\)
+since \(T\ge5822>599\).
+Since \(1-h(\log q/L)\) is the uniform average
+of \({\bf1}_{q\le e^{vL}}\) over \(u\le v\le b\), use in every
+principal tail, at \(s=\log q_i\) and also at \(s=\log T<uL\),
+\[
+ \frac1{b-u}\int_u^b[\log(vL/s)]_+\,dv
+ =\frac{[v\log(vL/s)-v]_{\min(b,\max(u,s/L))}^b}{b-u}
+\]
+in place of \(\log(bL/s)\). The gate error \(\max(E_y,.0000106)\)
+applies at every \(e^{vL}\); an empty tail contributes zero.
+The positive part preserves convexity in \(\log L\). Bound the positive spectral prefixes as before and keep both subtractions
+at \(T<N^u\) in full. At the terminal prefix average
+\(F(vL)\), where \(F(t)=e^t\) or \(e^t(t^{-1}+3/(2t^2))\).
+Since \((\log F)'\ge1-2/t\), its ratio to \(F(bL)\) is at most
+\((1-e^{-k})/k<4/7\) after averaging, with \(k=(b-u)(90-2/u)>1.30\).
+Thus only the terminal positive summand receives the factor \(4/7\).
+The outer primes dividing \(N\) return their actual charges; \(h=0\) through \(N^a\).
+The independent extra half mark
+through \(N^a\) uses the first shape. Its additional charge before
+the factor \(1/2\) is at most
+\[
+ M_0\{[\log(aL/\log T)]_++\delta_T+S(T)^+\}
+ +6\sigma e^{(a-1/2)L}
+   \{A_0+C_0[(aL)^{-1}+1.5(aL)^{-2}]\}.
+\]
+The first term follows from the prime reciprocal sum; the second
+uses \(\vartheta(x)\le x\) and the Rosser--Schoenfeld upper bound
+for \(\pi(x)\). Including both marks in the pole estimate gives a
+coefficient below 2 on every row.
+The square and endpoint deduction (1) is below \(.000070\) in units
+of \(NV_N(T)/6\): use \(T\ge5822\), \(l\ge90\) and
+\(V(T)\log T>.74100596e^{-\delta_T}\) as shown below.
+Each modulus has at most 16 factors and log modulus below 100.
+Appendix~A.9 costs at most \(2+108(16+108/\log 2+21383)/4<e^{45}/16\);
+restoring original prime-power chains costs less than
+\(6(21383)108(1+108/\log5822)e^{-90}/(4V(T))<10^{-12}\).
+The bases are at most \(21382/2+1+108/\log2<21383\) in number.
+
+Cap the resulting lower bound \(O_*\), in units of \(NV_N(T)/6\),
+at \(1/2\). Taking this minimum preserves concavity in \(\log L\);
+at both endpoints the converted cap exceeds
+\(.5(.74100596)e^{-\delta_T}al/(.742\log T)>.48\). For \(N^a\le T\), deleting primes dividing \(N\) only
+increases \(V_N(T)/V_N(N^a)\) relative to \(V(T)/V(N^a)\).
+For \(T<N^a\) put \(s=\sum_{T<q\le N^a,\,q\mid N}g_q\le12/5822\);
+the full outer mark returns at least \(s\). The product of the omitted
+factors is at least \(1-s\), and \((O_*+s)(1-s)\ge O_*\).
+In both cases the converted ordinary bound is at least
+\(O_*V(T)/V(N^a)\). For \(4600<x\le e^{108a}\), Euler's products give
+\[
+ .74100596\,e^{-\delta_x}<(\log x)V(x)
+ \le 2e^{-\gamma}C_2\exp\{1/[2(x-1)]+1/(x-2)\}<.742 .
+\]
+Here \(0<\sum_{p\le x}p^{-1}-\log\log x-B_1<\delta_x\); the two positive tails are bounded by the
+sums of \(1/[2n(n-1)]\) and \(1/[n(n-2)]\) over \(n>x\).
+
+The additional negative logarithmic positive part is concave in
+\(\log L\), and the added spectral costs \(e^{-(1/2-a)L}L^{-j}\)
+are convex there. 
+For a switched upper chord \(S(L)=A-BL\), \(A>0\), the function
+\((S(L)+\epsilon)/L\) is convex in \(\log L\). It suffices to
+compare \(O_*V(T)aL/.742\) with \(S(L)+\epsilon\) at the endpoints.
+For each row evaluate the decreasing convex switched price from
+Lemmas~\ref{lem:r009-upper-radial} and~\ref{lem:r009-common-frequency}
+at its own endpoints. Freeze the conductor estimate at 90 for the first
+three rows and 105 for the fourth. The two last table lines give the
+resulting upper chords. Comparing endpoints gives the central lower
+bound in the conclusion.
+\endgroup
+
+\subsection*{The ordinary sieve above \(\log N=108\)}
+% Replaces r009-ordinary-generating-lemma.tex. Requires amsmath and amsthm.
+\begin{lemma}[The ordinary distribution error]\label{lem:r009-ordinary-generating}
+Assume Dirichlet GRH and use the quadratic weight with \(X=N/6\), \(L:=\log N\), \(a:=3/32\), \(z:=e^{aL}\) and \(c:=21/80\). In the lower Rosser sieve and the half-weight upper sieves marked by \(z<q\le e^{cL}\), sift \(3,5,7\) exactly. The following bounds include the principal character, in units of \(XV_N(z)\).
+\[
+\begin{array}{c|c|r|c}
+[l,h]& \text{level exponent }\theta&10^6\mathcal S\text{ at }l&
+                     \text{distribution error at }l\\\hline
+{[108,120]}&.475&58.187&.011130\\
+{[120,140]}&.477&58.233&.012845861\\
+{[140,155]}&.477&52.958&.009841860\\
+{[155,4600]}&.477&46.882&.00895023891
+\end{array}
+\]
+Here \(\mathcal S\) is the tested Fourier mass before the head, divided by \(H\) below. In the first three rows multiply the last column by \(e^{-(1/2-t-2.05/l)(L-l)}\). In the fourth row the error at \(L=155\rho\) is at most \(.010728\,\rho^3e^{-3.46875(\rho-1)}+1.541\cdot10^{-8}\).
+\end{lemma}
+\begin{proof}
+Put \(g_p:=1/(p-1)\), \(V(x^-):=\prod_{2<p<x}(1-g_p)\), \(t:=\theta/k\) and \(H:=e^{tL}\).
+For \(l<155\) take \(\eta:=2e^{-al/2}/(al)\), \(Y:=.741(1-\eta)\), \(k:=1-\eta-.000221635\). For \(l=155\) take \(Y:=.7397\), \(k:=.9987\). In all four rows \(Y/k\ge.7397/.9987\).
+The labels of Section~3 are \(\tau_p:=aLV(z^-)/[V(p^-)(1-g_pv_p)]\), with independent uniform \(v_p\in[0,1]\). We need \(aLV(z^-)\ge Y\) and \(\tau_p\ge k\log p\) for \(p\ge13\).
+
+Write \(D(x):=\sum_{p\le x}1/p-\log\log x-B_1\) and \(E(x):=\log\prod_{p\le x}(1-1/p)^{-1}-\gamma-\log\log x\). Then \(E\le D\) and \(D(p^-)-E(p^-)\le1/[2(p-1)]\) by summing \(1/[2n(n-1)]\) for \(n\ge p\).
+Rosser--Schoenfeld, Theorems~20 and~23, give \(E>0\), \(0<D<2/(\sqrt x\log x)\) in the ranges used below \(10^8\). Above \(10^8\) use \(|D|\le.12(\log x)/\sqrt x<.000222\) (Lee--Nosal, Corollary~1.3).
+The nine-prime bound gives \(2e^{-\gamma}C_2>.741\).
+Factoring \(1-g_p=(1-1/p)(1-(p-1)^{-2})\) gives \(aLV(z^-)\ge.741e^{-D(z^-)}\).
+Successive products give \(.7397/[V(p^-)\log p]>.99999869\) for \(13\le p<1000\). At \(p\ge1000\) the logarithmic loss in \(aLV(z^-)/[V(p^-)\log p]\) is at most \(E(z^-)-E(p^-)+[p/(p-2)]\sum_{r\ge p,\ r\ {\rm prime}}r^{-2}\). Partial summation using \(\pi(p^-)\ge p/\log p\) and \(\pi(x)\le1.25506x/\log x\) bounds the last term by \(1.531/(p\log p)<.000221635\). The loss is therefore at most \(\eta+.000221635\) in the first three rows and \(2(.000222)+1/1998+.000221635<.0013\) in the fourth.
+
+Group a tested prime \(r\ge11\) with its optional child as in Appendix~A.2 and A.17. The preceding product \(m\) is an odd squarefree product of primes in \((r,z]\), or \(q\) times an even such product, with weight \(1/2\). The last factor \(1-\sum_{11\le p<r,\,p\nmid N}I_p\) has principal coefficient \(1-\sum g_p\) and nonprincipal mass \(1-g_p\) at each active \(p\). Restoring an inactive prime increases the absolute mass by at least \(1-2g_p\). It is therefore at most \(M_r:=\pi(r)-4-2\min(1,\sum_{11\le p<r}g_p)\).
+The Rosser test uses three copies of \(\tau_r\). For \(r\le251\) it gives
+\[
+ m\le T:=He^{-A_r/(1-g_rv_r)},\qquad A_r:=\frac{3(.7397)}{.9987V(r^-)},
+ \qquad {\mathbb E}(T/H)\le e^{-A_r}\frac{1-e^{-g_r A_r}}{g_r A_r}.
+\]
+Write \(m_r\) for \(M_r\) times the displayed bound for \(\mathbb E(T/H)\),
+\(d_r:=A_r/(1-g_r)\), and \(J_r:=\sum_{p\le r}1/p\).
+Split at \(29,53,251\), taking successive right endpoints. In these groups
+use the right endpoint weights \(\lambda=5/12,.42,.36\) and the upper
+masses \(10^6m_0=2097,533,474\). Direct sums give \(\sum_I m_r\le m_0\)
+and \(\sum_I m_re^{d_r}<25,60\) in the first two groups respectively.
+Write \(\langle f\rangle\) for the mean of the endpoint values with weights
+\(1-\lambda,\lambda\). The \(m_r\)-weighted means of \(d_r,J_r\) lie
+respectively below \(\langle d\rangle\) and above \(\langle J\rangle\).
+Both \(d_r,J_r\) increase with \(r\). For nonnegative convex functions
+\(f\) increasing in \(d\) and \(g\) decreasing in \(J\), reversed
+Chebyshev followed by the two endpoint chords gives
+\(\sum_I m_r f(d_r)g(J_r)\le m_0\langle f\rangle\langle g\rangle\).
+
+Put \(U:=tL-d_r\le\log T\), \(\ell:=U-2aL-4>aL>10\),
+\(w:=(t-c)L/3\) and \(P(v):=(1+1.2762/v)/v\).
+Dusart's Theorem~6.9 gives \(\pi(x)\le xP(\log x)\) for \(x>1\)
+and \(\pi(e^v)-\pi(e^u)\le e^v/u\) for \(v\ge u\ge10\).
+For the latter, subtract \(e^u/u\) when \(v-u\le2\) and use \(P(u+2)\le1/u\) otherwise.
+In the first three rows the reciprocal sum over \(r<p\le z\) is at most
+\(S_r:=\log(ah)+.261498+2e^{-ah/2}/(ah)-J_r\).
+At \(155\) take \(S_r:=\max\{1,\log(155a)+.261498+.000222-J_r\}\).
+The sum of reciprocal even products with at least four primes is at most
+\(C(S_r):=\cosh S_r-1-S_r^2/2\). Marked prefixes with at least five
+factors therefore cost \(C(S_r)/(2aL)\) per unit mass. For lower prefixes,
+expand \(\log m=\sum_{p\mid m}\log p\). Dusart's \(\vartheta(x)\le1.002x\)
+gives a log-weighted count at most \(1.002xC(S_r)\). Count to \(\sqrt T\)
+directly and partially sum above it, using
+\((1-u/\log T)^{-2}\le e^{4u/\log T}\) for \(0\le2u\le\log T\).
+The two counts together cost at most
+\[
+ e^{-U/2}+D_L C(S_r),\qquad
+ D_L:=1.002\left(\frac3{4U}+\frac1{4(U-4)}\right)+\frac1{2aL}.
+\]
+Use \(m_0\langle D_L\rangle\langle C(S)\rangle\) for the second term.
+
+For a single prefix prime \(p\le y:=e^{cL}\), give full weight to both
+sieves and sum over \(r\le(H/p)^{1/3}\) first. This bound holds at \(r=11\)
+since \((H/y)^{1/3}=e^w>11\). Use
+\(\sum_{11\le r\le x}M_r\le\pi(x)(\pi(x)+1)/2\).
+Splitting at \(\sqrt y\) and partially summing above it
+gives \(\sum_{p\le y}p^{-2/3}\le3y^{1/3}(y^{-1/6}+P(cL/2))\).
+After division by \(H\), all singletons together cost at most
+\(\tfrac32e^{-w}P(w)(P(w)+e^{-w})(e^{-cL/6}+P(cL/2))\).
+
+Lower triples and marked triples with \(q\le e^\ell\) cost at most
+\(e^{(3a-t)L+d_r}P(aL)^3/6+e^{-4}P(\ell)P(aL)^2/4\) per unit mass.
+Use the last \(d_r\) in each group here and in \(e^{-U/2}\).
+For \(r<p<s\le z<q\) and \(q>e^\ell\) the first upper test gives
+\(q\le\min(e^{cL},H/s^3,T/(ps))\). Count the pairs at each height to get
+\[
+ \sum_{r<p<s\le z}\min(e^{-3w},s^{-3})
+ \le\frac{3P(w)^2}{2}\int_{e^w}^\infty\!\min(x,z)^2\,\frac{dx}{x^4}
+ =\frac{P(w)^2}{2e^w}(3-2e^{w-aL}).
+\]
+There are at most \(x/\ell\) choices of \(q\) in \((e^\ell,x]\).
+With the marking weight \(1/2\), a group costs at most the bound on \(\sum_I m_re^{d_r}\)
+times \(e^{-w}P(w)^2(3-2e^{w-aL})/(4\min_I\ell)\).
+Use this for the first group at 108 and for the first two groups thereafter.
+For each remaining group the bound \(q\le T/(ps)\) gives
+\(m_0\langle1/\ell\rangle\langle S^2\rangle/4\).
+Freeze all factors at \(l\) except \(S\), as \(2a<t-c<3a\)
+makes \(3e^{-w}-2e^{-aL}\) decreasing.
+
+For \(r>251\) take \(T:=H/r^3\), \(\nu:=\theta-3a\),
+\(v:=\log251\) and \(\kappa:=ae^{.0013}/v\). Since singletons are paid,
+the same count starts at three factors and uses \(\cosh S-1\), with
+\(S\le\log(\kappa L)\) by \(D(251)>0\) and \(D(z)<.0013\).
+Partial summation against \(x^{-2}/\log^2x\), with \(\vartheta(251)>232\), gives
+\[
+ W:=\sum_{r>251,\ r\ {\rm prime}}\frac{\pi(r)}{r^3}
+ \le\frac{1+1.2762/v}{251v^2}
+ \left[1.002\{2-e^{-1}(1-(v/(v+1))^2)\}-232/251\right].
+\]
+In the integral against \(e^{-u}du\) use \((v+u)^{-2}\le v^{-2}\) below 1
+and \((v+1)^{-2}\) above 1. Use \(\log T\ge\nu L\) and
+\((\cosh\log(\kappa L)-1)/L=\kappa(1-1/(\kappa L))^2/2\) to bound the tail by
+\[
+ W\left[e^{-\nu l/2}+\frac\kappa2\left(1-\frac1{\kappa h}\right)^2
+ \left\{\frac{1.002}{\nu}\left(1+\frac1{\nu l-4}\right)+\frac1{2a}\right\}\right].
+\]
+Summing gives the third column at \(l=108,120,140,155\).
+Use formula~(30) of Appendix~A.18 and the Fourier grouping of A.7 with \(\alpha:=50/193\), \(K:=.600001+\alpha(tL+\tfrac12\log105)\), \(b:=65/192\). The charge is at most
+\[
+\begin{aligned}
+\frac{15aL}{Y}\big\{&(K-4\alpha-.6575)\mathcal S e^{(t-1/2)L}
+       +K[64e^{(2a-1/2)L}+e^{-L/2}+e^{(c-1/2)L}]\big\}\\
+ &+\frac{48aL}{Y}\big[(3L^2+30L+50)e^{(t-1)L}+(L/4)e^{(t+b-1)L}\big]
+       +\frac{40aL^2}{Y}e^{-L}.
+\end{aligned}
+\]
+Every tested term retains the projections at \(r\ge11\) and at a prime
+of \(m\) larger than \(r\). Each coordinate has equal absolute character
+weights. The principal share is at most \(1/(10\cdot12)\), so (30)
+replaces .6 by \(-1/16+.6/120=-.0575\) on these terms.
+The head has absolute mass at most \(5/2\) and mean log conductor at most \(\tfrac12\log105\). For \(r\le53\) first restore the full mass and log moment. Direct summation then gives
+\(-A_r+\log r+M_r^{-1}\sum_{11\le p<r}(1-g_p)\log p<-4\). For \(r\ge59\) even the last child has modulus at most \(H/r<He^{-4}\) before the head. The \(64z^2\) covers endpoint errors, and \(1+e^{cL}\) covers paths without a tested prime. Each descending product occurs once, and \(105H<e^{.6L}\) in A.18. Pruning primes up to \(e^{bL}\) costs at most \(Le^{bL}/4\) per character and \((1+1/(2a))Le^{bL}/4\) on restoration by A.17, since at most \(1/a\) marked primes divide \(N-n\). Including the exceptional endpoint gives the displayed charge. The first three rows follow by substitution. The logarithmic derivative of
+\(L(K-4\alpha-.6575)\) is at most \(2.05/l\), by its left endpoint.
+
+For \(L=155\rho\) the actual reciprocal sum is at most \(S_r+\log\rho\),
+and \(D_L\le D_{155}/\rho\), \(\ell\ge\rho\ell(155)\).
+In the last group's triple price multiply \(S_r^2\) at 155 by \(1.5\),
+since \(S_r\ge1\) and \(\max_{v\ge0}(1+v)^2e^{-v}=4/e\).
+All other elementary factors decrease. Freeze the tail with \(h=4600\).
+Put \(F(v):=\sum_I m_0\langle D_{155}\rangle\langle C(S+v)\rangle\).
+The three groups give \(10^6(F'-F)(0)<60.291\) and
+\(10^6(F''-3F'+2F)(0)<-12.055\).
+For \(u:=S+\log\rho\), the quantity
+\(\rho^4(d^2/d\rho^2)(C(u)/\rho)=3e^{-S}-\rho(u^2-3u+3)\)
+has derivative \(-u(u-1)\le0\). Thus \(F(\log\rho)/\rho\) lies below
+its tangent at 1. Adding the frozen charges gives
+\(10^6\mathcal S\le58.219+60.291(\rho-1)<60.4\rho\).
+The spectral prefactor at 155 is less than 177.607 and its polynomial part grows by at most \(\rho^2\). The secondary terms decrease from a value below \(1.541\cdot10^{-8}\). Since \(155(1/2-t)>3.46875\), this gives the asserted cubic bound.
+\end{proof}
+
+% Uses Appendix A.9 and (30) of the 34-page main manuscript.
+\subsection*{A uniform level for the ordinary Selberg square}
+Put \(L:=\log N\), \(a:=3/32\), \(z:=e^{aL}\), and \(x:=(\log q)/L\).
+For the marked prime \(q\), take \(R:=1.46e^{(1/4-x/2)L}/\sqrt L\).
+
+\begin{lemma}\label{lem:r009-uniform-square}
+Under the Dirichlet zero hypothesis of the paper, the ordinary Selberg square
+has effective level at least \(.4838\) for \(108\le L\le4600\) and
+\(21/80\le x\le65/192\). In units of \((N/6)V_N(z)\) its bound per
+marked prime, before restoring pruned chains, is at most
+\(2e^\gamma a/[(q-1)(.4838-x)]\).
+\end{lemma}
+\begin{proof}
+For squarefree \(d\le R\) prime to \(30N\) with all prime factors at most \(z\),
+write \(u_d:=\prod_{p\mid d}(p-2)\),
+\(Z_N:=\sum_d(1/u_d-1/R)\), and \(M:=\sum_d(1-u_d/R)\).
+The square uses coefficients \((1/u_d-1/R)/Z_N\) on the products of
+\(1-(p-1)\mathbf1_{n\equiv N\bmod p}\), with the exact sieve at 3 and 5.
+Orthogonality gives diagonal \((Z_N-M/R)/Z_N^2\) and total character
+mass at most \(M^2/Z_N^2\) before this exact sieve. 
+At \(q\nmid N\) the \(q-1\) characters have equal absolute weight.
+Since \(q>R\), averaging (30) over this coordinate puts
+\(3/[5(q-1)]\) on the pole. The full conductor is at most
+\(15qR^2=15(1.46)^2\sqrt N/L<\sqrt N\). The secondary cost from
+Appendices~A.9 and A.17 in units of \(\sqrt N\) is at most
+\((3L^2+30L+50+L(R+2)/4)e^{-L/2}<.001\), since \(R<e^{.119L}\).
+The pole and secondary terms total less than \(1/16\). With head
+mass ratio at most four, absorption thus requires
+\(24(q-1)(25/193)LRM<\sqrt N\). Restoring the original chains costs
+\(L(R+2)/4\) per \(q\), less than \(3\cdot10^{-22}\) after summation
+and normalization as \(q<N^{.339}\).
+
+For \(n\le t,\ (n,30)=1\), the sums of \(t-n\) and of \(n\) are at
+most \(2t^2/15+3\) and \(2t^2/15+1.06t\), by the eight residue classes.
+Sum \(R-d\) on this wheel and use \(d-u_d\le2\sum_{p\mid d}d/p\),
+summing \(d/p\le R/p\) on the wheel for each \(p\). This gives
+\[
+ \frac{M}{R}\le\frac2{15}+\frac3{R^2}
+       +\frac4{15}\sum_{p>5}p^{-2}
+       +\frac{2(1.06)}R\sum_{7\le p\le R}p^{-1}<.150175 .
+\]
+Here \(\sum_{p>5}p^{-2}\le\log(8\pi^2/75)<.052\) by the Euler
+product, and Appendix~A.1 gives \(\sum_{7\le p\le835}1/p<1.17\).
+As \(R>835\), the subsequent integers give
+\(\sum_{7\le p\le R}1/p\le1.17R/835\). Thus
+\(24(1.46)^2(25/193)(.150175)<.99518\), proving absorption.
+
+Let \(Z\) denote \(Z_N\) with the restriction \((d,N)=1\) removed.
+Deleting \(p\mid N\) loses at most a factor \((p-1)/(p-2)\), by pairing
+\(pd\) with \(d\). The same factors occur in \(V_N(z)/V(z)\). With the
+exact head \(3/8\) and \((\log z)V(z)>.740\), it suffices to prove
+\(x+kZ/L>.4838\), where \(k:=2(1.78107)(.740)/(3/8)\).
+We use the prime harmonic remainder \(D(v)=\sum_{p\le e^v}1/p-\log v-B_1\).
+Rosser--Schoenfeld, Theorem~20, gives \(0<D(v)<2e^{-v/2}/v\) for
+\(z\le e^v\le10^8\). Above \(10^8\) the Lee--Nosal bound (Corollary~1.3) is
+\(\lvert D(v)\rvert\le .12ve^{-v/2}<.000222\). These bounds and
+\(2e^{-\gamma}\prod_{p>2}(1-(p-1)^{-2})>.741\) give the stated
+product bound, including at \(L=108\).
+
+Before the cutoff at \(z\), \(\sum\mu^2(d)/u_d\), with \((d,30)=1\),
+is at least \(.28337(\log R+2.13)-13/R\).
+To obtain this bound group \(ne\) by its radical, assigning weight \(1/n\)
+to \((n,210)=1\) and weight \(\prod_{p\mid e}1/[p(p-2)]\) to squarefree
+\(e\) prime to 210. Each prime has total nonconstant weight \(1/(p-2)\).
+Allow 7 separately, retain \(e=1\) and \(e=p\) for \(11\le p\le97\),
+and use the mod-210 harmonic-sum error \(106/(35t)\).
+In the subtracted count divided by \(R\), the squares of the eight primes
+\(7\le p\le31\) save at least \(G-8(14/15)/R\), where
+\(G:=(4/15)\sum p^{-2}-\sum_{p<p'}(pp')^{-2}>.01124697762\).
+
+Since \(R<z^2\), every excluded divisor is uniquely \(pm\) with \(p>z\).
+Put \(d:=\log(R/z)\), \(v:=(d-\log7)_+\), and
+\(\psi(d):=d_+-1+\exp(-d_+)\). Partial summation of \(1-p/R\) in the
+case \(m=1\) costs at most \(\psi(d)/(aL)+.0014\): the harmonic error
+above and the telescoping correction \(1/(z-2)\) sum to less than .0014.
+For \(m>1\) and \(X\ge7\),
+\(\sum_{1<m\le X,\,(m,30)=1}\mu^2(m)/u_m\le.372+.310\log(X/7)\).
+Indeed the mod-30 harmonic sum excluding 1 is at most
+\(.21+(4/15)\log(X/7)\) (check the jumps below 20, then use
+\(28/(15X)\) for its error). Expanding \(\prod_{p\mid m}(1+2/(p-2))\)
+adds at most \(.162[1+(4/15)\log(X/7)]\). For the Euler product,
+sum \(2/[n(n-2)]\) over odd \(n\ge7\), omitting \(9,15,21,25\).
+The sum telescopes and is below \(\log(1.162)\).
+Integrating in \(p\) up to \(R/7\) now gives
+\[
+ \begin{aligned}
+ Z\ge{}& .28337(\log R+2.13)-4/15+G-(14+8(14/15))/R\\
+ &{}-[\psi(d)+.372v+.155v^2]/(aL)-.0014(1.372+.310v).
+ \end{aligned}
+\]
+Replace the \(R\) in the small reciprocal error by \(R(108,x)\),
+and the last \(v\) by \(L(1/4-x/2-a)_+\).
+Subtract \((.4838-x)L/k\) and call the result \(T_x(L)\).
+It is concave in \(x\), so only \(x=65/192,21/80\) matter.
+Write \(s:=\log(L/108)\). At \(x=65/192\) we have \(d<0\), and
+\(e^s\ge1+s\) gives \(T_x(L)>.00394+.0971s\).
+At \(x=21/80\), \(d=L/40+\log1.46-\tfrac12\log L\) increases from
+\(d(108)>.737\). On this whole range
+\[
+ \psi(d)+.372(d-\log7)_++ .155(d-\log7)_+^2
+ \le .24d^2+.168d-.038 .
+\]
+The difference between the right and left sides has second derivative
+\(.48-e^{-d}\) below \(\log7\) and \(.17-e^{-d}\) above it, both
+positive. On the first interval its value and slope at .737 both exceed
+.0003. On the second interval its tangent at \(10/3\) has positive slope
+and value greater than .0029 at \(\log7\).
+Thus \(T_x(L)>.0021567L+.45306-.141685\log L
+-(.24d^2+.168d-.038)/(aL)\).
+Substituting \(L=108e^s\) gives
+\[
+ aL T_x(L)>.608e^{2s}-(.040+.787s)e^s-.557-.388s-.060s^2 .
+\]
+The constant, linear and quadratic coefficients on the right are
+.011, .001 and .349. For \(n\ge3\) the coefficient times \(n!\) is
+\(.608\,2^n-.040-.787n>0\), since \(2^n\ge2n\).
+\end{proof}
+
+% Input after r009-ordinary-generating-short.tex and r009-uniform-square-lemma.tex.
+% Drop-in alternative to r009-ordinary-head-short.tex.
+% Independent replacement of r009-ordinary-head-cubic.tex.  The accompanying
+% note gives the matching distribution charges, main terms and switched prices.
+\begin{lemma}[The first two Rosser cells]\label{lem:r009-ordinary-head-short}
+Sift \(3,5,7\) exactly and measure the labels from the left endpoint at
+\(17\) as unit. For top label \(T\ge1\), remaining level \(C\), and
+\(s=C/T\), the normalized first-rejection errors satisfy
+\[
+ E_\pm(C,T)\le g_\pm(s)-\frac{3h_\pm(s)}{8T}+.000035T^2,
+ \qquad g_+=F-1,\quad g_-=1-f,\quad h_\pm=-g_\pm'.
+\]
+Here \(s\ge1\) in the upper sieve and \(s\ge2\) in the lower.
+\end{lemma}
+\begin{proof}
+The two cells have endpoints \(33/40,11/12,1\). At \(T=1\) the rejected
+singletons give \(E_+\le\min(7/33,(3/s-1)_+)\). The rejected pair has
+mass \(1/99\), its larger label is at most one and the density of its
+smaller label is at most \(400/33\). Hence \(E_-\le(15/4-s)_+/24\).
+Deleting inactive primes decreases both gaps. Up to \(s=3\) the upper
+comparison follows from \(3(33/40)(2e^\gamma-3)>(3/8)2e^\gamma\).
+
+On \(j\le s\le j+1\) use \(y=2j+1-2s\) and approximate \(sg_\pm(s)\)
+by degree-ten polynomials. Start with \(sg_+=3.562144836-s\),
+\(sg_-=s\) up to 2, retaining the upper formula to 3. The initial
+error is \(10^{-9}\). For each new polynomial \(P\) let \(Q\) be the
+preceding opposite polynomial. Truncate \(Q(y)/(2j-1-y)\) at degree
+nine and integrate from 1 to \(y\), matching the preceding same-sign
+value at \(-1\). By \((sg_\pm)'=-g_\mp(s-1)\), take the error \(e_j\)
+to be \((1+1/(j-1))e_{j-1}\) plus
+\(\max_\pm|[y^{10}](Q+10P)|/[11(j-1)]\), with zero residual on the
+explicit upper branch. Put \(H=0\) and, for
+the lower comparison through 4, also take \(H=(15/4-s)/24\). The least
+Bernstein coefficient on each interval of
+\[
+ (s-3/8)(s-1)P-(3s/8)Q+(.000035-H)s^2(s-1)
+\]
+exceeds \(j(j+1)e_j+3(j+1)e_{j-1}/8+.000030\) for \(2\le j\le6\),
+using two halves when \(j=5\). At 7 the same values give
+\((3/8)h_\pm(7)<.000035\), and both derivatives decrease in magnitude
+thereafter.
+
+Split at the largest label. At fixed \(C\) the \(T\)-derivative of
+\(g_\pm(C/T)/T\) is \(g_\mp(C/T-1)/T^2\) on an accepted branch and
+\(1/T^2\) otherwise. Its \(C\)-derivative solves the homogeneous system
+since \(f(2)=0\). Adding \(.000035T\) gives a supersolution, nonnegative
+by the initial bound at fixed \(s\). The prime boxes are disjoint with
+preceding densities at most \(dt/t\), so positive integration proves the claim.
+\end{proof}
+
+\begin{lemma}[Ordinary lower bounds]\label{lem:r009-ordinary-main-short}
+Assume the zero hypothesis of the paper. Put \(L=\log N\), \(X=N/6\),
+\(a=3/32,\ d=21/80,\ c=31/96,\ b=65/192\), and \(z=N^a\).
+Use the exact sieve at \(3,5,7\) and the Rosser weights of
+Lemma~\ref{lem:r009-ordinary-generating} through \(q=N^d\).
+Above \(N^d\) use Lemma~\ref{lem:r009-uniform-square}. Each marked
+prime costs \((1-h(x))/2\), where \(x=(\log q)/L\) and \(h\) rises linearly from zero
+at \(c\) to one at \(b\). In units of \(XV_N(z)\), the bounds below hold on the respective chords
+for the first three rows and with constant bounds for the last.
+\[
+\begin{array}{c|c|cc|cc}
+ [l,r]&\theta&\multicolumn{2}{c|}{\text{ordinary lower}}&
+              \multicolumn{2}{c}{\text{switched upper}}\\\hline
+ {[108,120]}&.475&.2015069554&.2003101454&.2011164466&.2000072775\\
+ {[120,140]}&.477&.2006763297&.1999732597&.2000072775&.1988297656\\
+ {[140,155]}&.477&.2017074341&.2015694941&.1988297656&.1982144927\\
+ {[155,4600]}&.477&.1984755779&.1984755779&.1982144927&.1982144927
+\end{array}
+\]
+The two upper columns follow by adding the decreasing convex majorants of
+Lemmas~\ref{lem:r009-upper-radial} and~\ref{lem:r009-common-frequency}
+at the endpoints, with \(s=105\); from 155 use their value at 155.
+Subtracting the corresponding endpoints gives a gap greater than \(.00026108\).
+\end{lemma}
+\begin{proof}
+Set \(s=\theta/a,\ x_0=\theta-3a\). Write \(y=\log(x/a)\) and consider
+\(\Phi(y)=F(s-e^y)\) and \(\Psi(y)=-F'(s-e^y)\) up to \(x=x_0\).
+Their derivatives of all orders are nonnegative in the interior:
+the derivatives of \(F\) alternate on \(3<t<5\) by the sieve equations.
+Split at \(s-e^y=7/2\). On each interval \([u,v]\) of length \(h\),
+write \(T(G)=h(G(u)+G(v))/2\). Endpoint Hermite interpolation gives
+\[
+\begin{aligned}
+ \int_u^v\Phi&\le T(\Phi)+\tfrac{h^2}{10}(\Phi'(u)-\Phi'(v))
+                    +\tfrac{h^3}{120}(\Phi''(u)+\Phi''(v)),\\
+ \int_u^v\Psi&\ge T(\Psi)+\tfrac{h^2}{12}(\Psi'(u)-\Psi'(v)).
+\end{aligned}
+\]
+Indeed the two remainder products are \((y-u)^3(y-v)^3\) and
+\((y-u)^2(y-v)^2\), respectively. Integrating the interpolants gives
+the displayed coefficients. Both lines use only \(F,-F',F''\) at
+\(s-1,7/2,3\), taking right derivatives at 3 as in
+Lemma~\ref{lem:r009-ordinary-head-short}.
+Above \(x_0\), \(F((\theta-x)/a)=2e^\gamma a/(\theta-x)\).
+Thus the unmarked term minus the low marked charge has lower bound
+\[
+ f(s)-\tfrac12\int_0^{\log(x_0/a)}\Phi(y)\,dy
+      -\frac{e^\gamma}{s}\log\frac{d(\theta-x_0)}{x_0(\theta-d)}.
+\]
+For \(\theta=.475,.477\) the two lower bounds exceed
+\(.4065696748,.4093688846\), and the corresponding integrals of \(\Psi\)
+exceed \(.1006108822,.1001117402\).
+With \(\delta=.4838\), the high marked half-weight costs at most
+\(1.78108a\int_d^b(1-h(x))\,dx/[x(\delta-x)]\).
+Integration on \([d,c]\) and \([c,b]\) gives
+\[
+ \frac{1.78108a}{\delta}
+ \left[\log\frac{c(\delta-d)}{d(\delta-c)}
+ +\frac{b\log(b/c)+(b-\delta)\log((\delta-c)/(\delta-b))}{b-c}\right]
+ <.207083917195 .
+\]
+This integral already includes the whole linear ramp.
+
+For the correction to actual primes put \(\rho(u)=.12u e^{-u/2}\),
+\(v(u)=(e^u-1)^{-1}\). The first marked kernel is increasing.
+For the second, the factor \((1-h(x))/(\delta-x)\) increases to \(c\)
+and decreases from \(c\) to \(b\). Their superlevel sets are intervals.
+In the first window the right endpoint is always \(dL\), and the
+negative harmonic remainder at the left is at most .000222
+(Rosser--Schoenfeld below \(10^8\), Appendix~A.1 above).
+In the second window both endpoints have remainder at most \(\rho(dl)\).
+Also \(\sum_{p>u}(1/(p-1)-1/p)\le1/(u-1)\) by telescoping.
+Hence the combined Abel error is at most
+\[
+ \frac{1.78108a}{\theta-d}\{\,.000222+\rho(dl)+v(al)\,\}
+ +\frac{1.78108a}{\delta-b}\{\,2\rho(dl)+v(dl)\,\}.
+\]
+For \(z=e^{aL}\), \(V(z)\ge.70/(aL)\). In addition to (1), the
+repeated long factors have at most \(N/(e^{cL}-1)\) multiples,
+with at most six orderings per triple. Together with the unit,
+prime powers, primes dividing \(N\) and switched complements at most
+\(N^{1/4}\), these cost at most
+\(6L(\sqrt N+N^{1/4}+L+1+N/(e^{cL}-1))\) before normalization.
+The restored marked Selberg chains cost at most
+\(N^bL(1.46N^{1/4-d/2}/\sqrt L+2)/4\). Including the extra
+half mark beyond \(N^c\) bounds these remaining costs by
+\(50L^2e^{-cL}\). Consequently the entire deduction is at most
+\(.306e^{-aL}\), since for \(L\ge108\)
+\[
+ \frac{9(1.52)}{64(.70)}
+ +\frac{aL}{.70}\{12e^{-(.3-a)L}+.22e^{-(.2-a)L}\}
+       +50L^2e^{-(c-a)L}<.306 .
+\]
+All terms are nonincreasing and the value at 108 is below .30541.
+The ordinary lower bounds before
+the finite-head gain and distribution charge in the four rows are
+\(.1992602454\), \(.2020963597\), \(.2021098441\) and \(.2021115979\).
+
+It remains to integrate the improvement from Lemma~\ref{lem:r009-ordinary-head-short}.
+The top label in units of the left endpoint at 17 is at most \(\tau L\),
+where \(\tau=(33/40)(5/16)a/Y\).
+For \(l<155\) take \(\epsilon=2e^{-al/2}/(al)\), \(Y=.741(1-\epsilon)\).
+For \(l=155\) take \(\epsilon=.000223,\ Y=.740\).
+The product bound in Lemma~\ref{lem:r009-ordinary-generating}
+gives these estimates since \(aLV(z^-)\ge.741 e^{-D(z^-)}\)
+for the harmonic remainder \(D\) there.
+For \(H(x)=-F'((\theta-x)/a)\), the early integral of \(H(x)\,dx/x\)
+equals the integral of \(\Psi\) just bounded; denote its printed lower
+bound by \(I_\theta\).
+Above \(x_0\), \(H(x)=2e^\gamma a^2/(\theta-x)^2\).
+On the full interval \(H\) is increasing by the linear sieve equations.
+Put \(J(x)=\theta^{-2}\log(x/(\theta-x))+1/[\theta(\theta-x)]\).
+The harmonic deficit of any superlevel interval is at most
+\(.000222+\epsilon\) by its two endpoints. The discarded \(q\mid N\)
+have reciprocal mass at most \(v(al)/a\), since there are at most \(1/a\)
+such primes above \(z\). Including the unmarked term, the total gain
+is at least \(A/L-BL^2\), where
+\[
+\begin{aligned}
+ A=\frac{3}{8\tau}\bigg[f'(s)+\frac12\bigg\{
+ &I_\theta+3.56214a^2(J(d)-J(x_0))\\
+ &-(.000222+\epsilon+v(al)/a)\frac{3.56216a^2}{(\theta-d)^2}\bigg\}\bigg],\\
+ B={}&.000035\tau^2\{1+\tfrac12[\log(d/a)+.000222+\epsilon+v(al)]\}.
+\end{aligned}
+\]
+The loss proportional to \(B\) has been summed over all primes, so this
+lower bound also applies when the correction at an individual prime is negative.
+Use \(f'(s)=(F(s-1)-f(s))/s\) with the same sieve-function values.
+In row order this gives
+\[
+ \begin{array}{c|rrrr}
+ l&108&120&140&155\\\hline
+ A>&1.5159575&1.4774700&1.4802248&1.4785778\\
+ 10^8B<&5.657751&5.649670&5.644041&5.656884
+ \end{array}
+\]
+Put \(m=108\) in the first row and \(m=(l+r)/2\) in the next two. Replace \(1/L\)
+by its tangent \((2m-L)/m^2\). Subtract the exponential charge in
+Lemma~\ref{lem:r009-ordinary-generating}. The resulting lower bound is
+concave, so its endpoint evaluations give the claimed chords.
+
+In the last row put \(\rho=L/155\) and
+\(E=.010728\rho^3 e^{-3.46875(\rho-1)}\).
+The distribution charge is at most \(E+1.541\cdot10^{-8}\).
+The maximum of \(LE\) is at \(\rho=4/3.46875\) and is less than 1.729.
+Through 200 use \(LE<1.729\). From 200 to 285 majorize \(LE\) by its
+tangent at 215. Its second derivative changes from negative to positive
+at \(6(155)/3.46875\), and the tangent exceeds \(285E(285)\) by .14.
+In each interval the resulting bound for \(E-A/L+BL^2\) is convex.
+Its endpoint maxima are less than .003515 and .003557, respectively.
+Above 285 take the uncorrected Rosser bound and use \(E\le E(285)<.003636\).
+This proves the last row.
+\end{proof}
+
+\subsection*{The switched sieve above \(\log N=90\)}
+% Input before r009-common-frequency-lemma.tex. The radial integral and
+% the two nonprincipal estimates are evaluated in separate lemmas.
+\paragraph{The Selberg square in the switched sum.}
+Let \(L=\log N\ge s\), where \(s=90\) or \(105\), and put
+\(a=3/32,\ \eta=1/80,\ z=N^a,\ R=e^{-4}N^{19/80}\).
+Write \(g_p=(p-2)/(p-1)\), \(V_N(z)=\prod_{2<p\le z,\,p\nmid N}g_p\),
+and \(V(z)=\prod_{2<p\le z}g_p\). Let \(G_N(R)\) sum
+\(h_d=\prod_{p\mid d}(p-2)^{-1}\) over squarefree \(d\le R\) coprime
+to \(210N\). For \(G_7(R)\) require only \((d,210)=1\).
+Write \(K_N=\prod_{p\mid N,\,p>7}g_p^{-1}\).
+
+\begin{lemma}\label{lem:r009-switched-local}
+For \(x\ge90\) put
+\[
+ \epsilon(x):=\max\{2e^{-ax/2}/(ax),.000222\},\qquad
+ E(x):=\frac{\exp(1/[a(e^{ax}-2)])}{(1-1/(e^{ax-\eta}-2))^2}.
+\]
+In units of \((N/6)V_N(z)\), the nonprincipal Mellin integrals and the
+radial principal term (measured in \(N/(6L)\)) have respective multipliers at most
+\[
+ \frac{362aL^2e^{-L/2}K_NE(s)}{(1-\epsilon(s))(\log R+2.535)^2},
+ \qquad
+ \frac{1.78108\,aL E(L)}{(1-\epsilon(L))(\log R+2.535)}.
+\]
+For \(N-m\le R\) add \(36as^2e^{-8+38s/80-2s}/[.741(1-\epsilon(s))]\).
+The ordered coefficient \(1/4\) stays in the integrals.
+\end{lemma}
+
+\begin{proof}
+For \(p\nmid210N\) put \(B_p(m)=1-(p-1)\mathbf1_{m\equiv N\bmod p}\)
+on units and zero otherwise. Multiply
+\((G_N(R)^{-1}\sum_d h_d\prod_{p\mid d}B_p(m))^2\) by the exact
+indicators \(m\not\equiv N\bmod p\) for \(p\mid105,\ p\nmid N\).
+When \(N-m>R\) is prime, both long factors exceed \(N^{31/96}>R\).
+Only the short prime \(q\ge e^{aL-\eta}\) can remove terms of the sum.
+Dividing their indices by \(q\) bounds their mass by \(G_N(R)/(q-2)\),
+giving the squared compensation in \(E(L)\). Each prime \(N-m\le R\)
+gives at most six ordered triples of radial weight at most \(R/N\) and
+\(\log(N-m)\le L\); \(L^2R^2e^{-2L}\) decreases from 90.
+
+Each nonprincipal character in \(B_p\) has coefficient of modulus one.
+Since \(B_p^2=(p-2)\chi_{0,p}-(p-3)B_p\), split the two indices as
+\(rju,rjv\), with common principal primes in \(r\) and common
+nonprincipal primes in \(j\). The four indices are pairwise coprime,
+\(u,v\le R/(rj)\), and the absolute coefficient on \(juv\) is
+\(h_rh_{juv}\prod_{p\mid j}(1-1/(p-2))/G_N(R)^2\).
+The factor \(\chi_{0,r}\) removes short primes dividing \(r\).
+On \(u,v\) the \(p-2\) primitive characters cancel \(h_p\).
+Enlarging the average to all characters costs \(c_v=\prod_{p\mid v}g_p^{-1}\)
+on \(v\) and \(\prod_{p\mid j}(1-(p-2)^{-2})\le1\) on \(j\).
+
+At \(p\mid105,\ p\nmid N\) the absolute coefficients are \(g_p\)
+and \(1/(p-1)\) on the principal and each nonprincipal character.
+After extracting \(2g_p\), these are the mixture of the principal
+mass and the full uniform measure, with weights \(1-1/(2g_p),1/(2g_p)\).
+At \(p\mid N\) extract 2 and keep mass \(1/2\) at the principal character.
+The three primes give \(8V_{\rm h}\), where \(V_{\rm h}=\prod_{p\mid105,\,p\nmid N}g_p\).
+The remaining measures have moduli \(D\mid105\), the conductor divides
+\(Djuv\), and the physical modulus divides \(105rjuv\le105R^2\).
+Only equal indices contribute to the all-principal term, with coefficient
+\(V_{\rm h}\sum h_d\chi_{0,d}/G_N(R)^2\le V_{\rm h}/G_N(R)\).
+
+Deleting \(p>7\) from the denominator costs at most \(1+h_p\),
+again by division by \(p\). Since \(\prod_{p\mid105}g_p=5/16\),
+the deletions up to \(z\) cancel against \(V_N(z)/V(z)\) once.
+There are at most \(1/a\) prime divisors of \(N\) above \(z\).
+Consequently, for \(k=1,2\),
+\[
+ \frac{V_{\rm h}}{V_N(z)G_N(R)^k}
+ \le \frac{(5/16)K_N^{k-1}\exp(1/[a(z-2)])}{V(z)G_7(R)^k}.
+\]
+The nonprincipal Mellin shift contributes \(6Le^{-L/2}\) before
+division by \(V_N(z)\), giving \(6\cdot8\cdot5/16=15\).
+
+Write \(H(x)=\sum_{n\le x,(n,210)=1}1/n\), \(\delta=8/35\), and
+\(A=\gamma+\sum_{p\mid210}\log p/(p-1)\), so \(2.54634<A<2.547\).
+The error in the unit-class count is at most \(53/35\) on one period.
+Partial summation and inclusion--exclusion give
+\(|H(x)-\delta(\log x+A)|\le106/(35x)\).
+This is at most \(.8x^{-2/5}\) for \(x\ge10\); below 10 the same latter
+bound follows by maximizing \(x^{2/5}|{\bf1}_{x\ge1}-\delta(\log x+A)|\).
+
+For \(p>7\) put \(t_p=1/[p(p-2)]\). Multiplying the harmonic series by
+the Euler factors \(1+2t_pp^{-w}-t_pp^{-2w}\) gives \(G_7\).
+These factors have zero first logarithmic moment and
+\(\delta\prod(1+t_p)=5/(32C_2)\). The error in
+\(G_7(R)-(5/(32C_2))(\log R+A)\) is at most
+\(.8R^{-2/5}\prod_{p>7}[1+t_p(2p^{2/5}+p^{4/5})]\).
+For \(s>1\), the Euler product and the integral test give
+\[
+ \sum_{p>7}p^{-s}\le\log\!\left[\left(1+2^{-s}
+ +2^{1-s}/(s-1)\right)\prod_{p\mid210}(1-p^{-s})\right].
+\]
+Since \(p/(p-2)\le11/9\), twice this bound at \(8/5\) plus that at \(6/5\),
+multiplied by \(11/9\), bounds the logarithm of the error product by \(1.18\).
+For \(\log R\ge17.375\) the shift loses at most
+\(.8e^{1.18-(2/5)17.375}/\delta<.01092\), giving
+\(G_7(R)\ge(5/(32C_2))(\log R+2.535)\).
+The product estimate in Lemma~\ref{lem:r009-ordinary-generating} gives
+\((\log z)V(z)\ge2e^{-\gamma}C_2(1-\epsilon(L))\). Its prime-harmonic
+error is at most \(2/(\sqrt z\log z)\) up to \(10^8\) and
+\(3\log z/(25\sqrt z)<.000222\) thereafter.
+In the principal term \((5/16)/[(2e^{-\gamma}C_2)(5/(32C_2))]=e^\gamma<1.78108\).
+In the nonprincipal term the constant is
+\(15/[(2e^{-\gamma}C_2)(5/(32C_2))^2]=(1536/5)e^\gamma C_2<362\),
+since \(C_2<.66039846\). Both \(E\) and \(\epsilon\) are nonincreasing;
+the complementary term uses \(2e^{-\gamma}C_2>.741\).
+\end{proof}
+% Input after Lemma \ref{lem:r009-switched-local}.
+\paragraph{The principal term in the switched sieve.}
+Put \(c=31/96,\ b=65/192\) and use the preceding \(a,\eta,E,\epsilon\).
+\begin{lemma}\label{lem:r009-upper-radial}
+For \(L\ge90\) use the same quartic radial weight.
+In units of \((N/6)V_N(N^a)\) the principal switched contribution is at most
+\[
+ P(L)=\frac{1.78108\,aE(L)(.27629L-1.345)}
+ {(1-\epsilon(L))(19L/80-1.465)}+10^{-58}.
+\]
+This bound decreases and is convex.
+\end{lemma}
+\begin{proof}
+Set \(\alpha=a-\eta/90\). First apply the Selberg square on its
+physical short window \(\log q\ge aL-\eta\), with compensation \(E(L)\).
+In the resulting nonnegative principal term extend to
+\(\log q\ge\alpha L\). Write the two long ramps as averages of lower
+gates \(y,z\) uniform on \([c,b]\), extending their upper plateaux.
+At fixed
+\(w=qpr/N\), the sum \(t\) of the two long logarithms divided by \(L\)
+has density \(F(t;y,z)=t^{-1}\log((t-y)(t-z)/(yz))\) for \(t>y+z\),
+zero otherwise. At \(y=z\) the short integral is \(B(1+\log(w)/L)\)
+of Lemma~\ref{lem:r009-common-radial}.
+For the discrete error put \(V=\log((1-\alpha-c)/c)\). The previous
+long-column level-set bound applies to the same quartic kernel. The
+short reciprocal mass is below \(1.4\), and the two remaining long
+masses sum to at most \(2V+2e^{-90\alpha/2}/(90\alpha)<1.3\).
+Since \(L\mathcal E(cL)<.0000035\), replacing both long sums costs
+at most \((3/2)(4/27)(1.4)(1.3)(.0000035)<.000002\).
+For the stated bound on \(L\mathcal E(cL)\), below \(cL=t_0\) use
+\([1.95e^{-90c/2}+2t_0\rho(t_0)]/c\); above it \(t\rho(t)\) decreases.
+
+The positive part of a sum is bounded by the sum of its positive
+parts, so \(F(t;y,z)\le[F(t;y,y)+F(t;z,z)]/2\).
+The positive part of \(\log((t-y)/y)\), extended by zero for \(y\ge t/2\),
+is convex. Using a chord on each half of \([c,b]\) bounds the gate
+average, on the positive short-prime measure, by the three diagonals
+\(\beta=c,(c+b)/2,b\) with weights \(1/4,1/2,1/4\).
+Use this average in Lemma~\ref{lem:r009-common-radial}.
+Here \(h=.04\), \(1.67959<\overline D(1)<1.67960\),
+\(\overline D(.96)>1.58216\), and \(\overline b_0<.276287\).
+Thus \(A>1.4,\ C=0\); the truncated first moment increases with \(L\).
+Substitution gives a continuous contribution below \(.276287-1.36325/L\).
+
+For the short-prime discrepancy set \(Z=\alpha L\). When \(Z\le u_0\)
+the boundary term is nonpositive, including at a prime by the left
+limit. Use \(H'_+\le1\) in the preceding Abel integral and
+\(\int_Z^{u_0}2e^{-u/2}\,du/u\le4e^{-Z/2}/Z\). When \(Z>u_0\) the boundary costs at most
+\(\rho(Z)V/[2(1-\alpha)]\), since the diagonal
+\(F(1-\alpha;\beta,\beta)\le2V/(1-\alpha)\).
+The integral above \(u_0\) uses the same \(\rho(u)/Y\) bound.
+The short error times \(L\) is therefore at most
+\[
+ \max\!\left\{\frac{e^{-90\alpha/2}}{(90\alpha)c^2},
+       \frac{u_0V\rho(u_0)}{2\alpha(1-\alpha)}\right\}
+  +\frac{.24(u_0+2)e^{-u_0/2}}{4c^2}<.018033 .
+\]
+Including the two long-column errors gives \(.27629-1.345/L\).
+Apply Lemma~\ref{lem:r009-switched-local} and the common Selberg
+denominator \((5/(32C_2))(\log R+2.535)\).
+The affine ratio decreases and is convex. The factors \(E(L)\) and
+\(1/(1-\epsilon(L))\) are also positive, decreasing and convex,
+by their positive series and the definition of \(\epsilon\).
+Their product has the same properties.
+\end{proof}
+\paragraph{The two conductor ranges.}
+Use Lemma~\ref{lem:r009-switched-local}, with nonprincipal multiplier
+\(\mathcal N K_N\), \(c=31/96,\ b=65/192,\ F=.8N^{(1-a)/4},\ U=R/(rj)\).
+\begin{lemma}\label{lem:r009-common-frequency}
+The ranges below and above \(u\sqrt{Djv}=F\) have the decreasing
+convex majorants given at the end of the proof.
+\end{lemma}
+\begin{proof}
+In the positive prime sum replace \(1-h/3\) by 1 before expanding.
+The log window \(M\) rises on \([aL-\eta,aL]\) and falls for one unit
+from \((1-2c)L\). Both ramps of \(H\) have width \((b-c)L\) and start at
+\(cL,(1-a-c)L+\eta\). For \(K\) move the rise to \(((1-a)L+\eta)/2\)
+and give it width \(1/5\), retaining the fall of \(H\).
+The product \(MKK\) vanishes on the radial support; exchanging the long
+primes gives \(M(H-K)(H+K)\) with the original ordered coefficient \(1/4\).
+The high mean square stops \(M\) at \(N^{1-2c}\) and
+\(H-K\) before \(2F^2\), since \(\eta/2+1/5<\log1.28\);
+the low explicit formula retains the smooth \(MHH\).
+
+\emph{Frequency integral.} Freeze the three hats at \(L=s=90,105\) in the
+common Mellin bound, writing \(u,A,B,e_1,e_2\) for their physical endpoints
+and ramp widths. Round \(u,A\) of \(K\) down to \((1-a)s/2\), and round
+long \(B\) in denominators and \(\rho\) down to \((1-a-c)s\).
+The trivial-zero, square and deleted-prime charges sum to
+\[
+ \frac{H_0e^{-u/2}}{1-e^{-2u}}+
+ \frac{\log((B+e_2)/u)+\rho(u/2)+\rho(B/2)}2+
+ \frac{(2s+\log105)e^{-u/2}}u .
+\]
+For \(C_*\) add \(e^{-u/6}\) for \(u\ge13.9\) and \((7/6)e^{-u/6}\)
+otherwise; all \(u\ge8.4\). These charges decrease with \(L\).
+Use the common \(h,q\) at \((v,G_v)=(.7,7.322),(1,1.326)\) for
+\(H,K\) respectively, by (25). Put \(t=9/(2s)\); the window constants
+and \(t\) stay frozen. At \(\ell=\log(F\sqrt{105R})\) set
+\(A_H=h_H+q_H(\ell+\log4.72)\). At the freezing points \(A_H/q_H>
+41.5751,46.7421\), respectively, both above \(2/t\). The long square
+is bounded by \(A_H^2e^{tz_d}\), so integrating the short window \(M\)
+gives the first of the following factors. At \(\ell'=\log(105R^2)\) the
+single logarithmic moment gives the second:
+\[
+ \frac{.25457A_H^2}{4}\left[\frac Q{1-t}+\frac{tJ}{(1-t)^2}\right],
+ \qquad \frac{.25457\sqrt{H_MH_{H-K}}}{4}
+     [h_H+h_K+(q_H+q_K)(\ell'+\log9.44)] .
+\]
+Bound the squared harmonic masses \(H_M,H_{H-K}\) on
+\([as-\eta,(1-2c)s],[cs,((1-a)s+\eta)/2+1/5]\) by Appendix~A.1;
+subtract \(2(b-c)/(3b)-2\rho(cs)\) for the second window's squared rising ramp.
+The small factors are below \(118.360898,144.774343\), and the large factors
+below \(.6921829,.7812245\). The two majorants are polynomials with positive
+coefficients of degrees three and one in their respective conductor logarithms.
+\emph{Conductor sum.}
+Use the mod-210 count above with \(\delta=8/35,\ C_{210}=53/35\) and \(H(R)\le H_R:=\delta(\log R+2.547)+2C_{210}/R\).
+Put \(\tau=1/(99\log101)\), \(W=(K_N e^{-\tau L})^{2/3}\),
+and \(\sigma=\sum_{7<p<101,\,p\mid N}1/p<2/3\).
+There are at most 21 such primes. For \(p\ge101\), \(c_p\le p^\tau\);
+for \(p\ge11\), \(\log c_p\le 11/(9p)\). Thus
+\(W\le e^{22\sigma/27}\), and the Euler product bound below gives \(W<1.4\).
+For every half-open \(I\subset(0,R]\),
+\[
+ W\sum_{\substack{n\in I\\(n,210N)=1}}\mu^2(n)c_n
+       \le .237|I|+1100H_R .
+\]
+Indeed write \(c_n=\sum_{e\mid n}h_e\) on squarefree integers
+and sieve \(n/e\) by the selected primes, stopping inclusion--exclusion
+after pairs. The density multiplier is at most
+\(W(1-\sigma+\sigma^2/2)\le1\), by convexity of
+\(22\sigma/27+\log(1-\sigma+\sigma^2/2)\) and its endpoints.
+The length coefficient is at most \(\delta\prod_{p>7}(1+1/[p(p-2)])=5/(32C_2)<.237\).
+There are at most \(1+21+\binom{21}{2}=232\) interval errors of size
+\(2C_{210}\). Telescoping over odd integers gives \(\sum h_e/e\le e^{1/18}\);
+expanding \(eh_e=\prod_{p\mid e}(1+2/(p-2))\) gives
+\(\sum_{e\le R}h_e\le e^{1/9}H_R\). Hence the error coefficient is
+at most \(1.4(232)2C_{210}e^{1/9}<1100\).
+
+Below the cut the local primitive count \(p-2\) cancels \(h_p\) on
+\(u,v\). Put \(X=R/r\). Two applications of the \(210\) prefix bound
+count \(u\le\min(X/j,F/\sqrt{Djv})\), \(v\le X/j\). For each \(j\)
+the integral in \(v\) costs at most \(2F\sqrt{X/D}/j\), and the
+prefix error costs \(C_{210}X/j\). The \(u\)-count error applies to at
+most \(X(\delta H_R+C_{210})\) pairs \((j,v)\).
+The preceding Euler product estimate at \(s=3/2\) gives
+\(\sum h_r/\sqrt r\le\exp((11/9)\sum_{p>7}p^{-3/2})<1.307\).
+Since \(F/\sqrt{105R}>9000\), the total divided by \(F\sqrt{R/D}\) is at most
+\[
+ 1.307[2\delta^2 H_R+(2\delta C_{210}H_R+C_{210}^2)\sqrt{105R}/F]<.138 H_R .
+\]
+
+Multiply by the low frequency factor and
+\(.229\,\mathcal N K_NF\sqrt R\): the three head averages of \(1/\sqrt D\)
+have product at most
+\((1/\sqrt3)(1/3+2/(3\sqrt5))(2/5+3/(5\sqrt7))<.229\).
+
+Above the cut let \(m=Djv,\ u_*:=F/\sqrt m\) and
+\(K_R:=\max_{n\le R,\,(n,210)=1}\mu^2(n)c_n\).
+Orthogonality on \(m\) first separates the odd classes modulo \(2m\).
+In each, write \(p=p_0+2mn\); since \((2m,u)=1\), the fractions for
+primitive \(u\le T\) have separation \(T^{-2}\) as in
+Appendix~A.14. Per unit of squared coefficient mass the large
+sieve with weights \(u/\varphi(u)\) costs at most \(T^2+F^2/m\):
+the upper end is \(<2F^2\) and \(N^c>210R\ge2m\).
+As \(h_u\le K_R/\varphi(u)\), partial summation with \(1/u\)
+costs \(K_R[2U-u_*+F^2/(mu_*)]=2K_RU\).
+Complete orthogonality on \(mu\) costs
+\(\sum_{u_*<u\le U}c_u[1+\beta N^{1-2c}/(2Djvu)]\) per unit short energy,
+where, at the freezing point,
+\[
+ \beta:=\min\left(1,\frac{4(1+1.5/(as-\eta))}
+ {(1-2/(as-\eta))(1-2c)sH_M}\right).
+\]
+Indeed successors of a prime \(p\) in an odd residue class of modulus
+\(Djvu\) are spaced by \(2Djvu\). Summing their inverse square roots
+by integration and then using
+\(\pi(x)\le(1+1.5/\log x)x/\log x\) gives the stated cap.
+Sum both bounds with weight \(h_rc_v\). The interval bound above
+applies to \(1\) and \(1/u\) by integration over their level sets.
+With \(f_*:=F/\sqrt{105R},\ h_*:=\log(R^{3/2}\sqrt{105}/F)\), this gives
+\[
+ \begin{aligned}
+ A&:=.237(1.032)e^{1/198}+1100e^{1/18}H_R^2/R,\\
+ B&:=.237A+1100e^{1/9}H_R^2/R,\\
+ C_{\rm len}&:=(17/225)e^{1/6}H_R^3
+    \frac{N^{1-2c}\beta}{2R^2}(.237h_*+1100H_R/f_*).
+ \end{aligned}
+\]
+After summing over \(D\) and extracting \(2K_R R^4A/W^3\), the product
+of the long and short masses contributes \(B+C_{\rm len}\).
+Here \(\sum_{(j,210)=1}j^{-2}=\zeta(2)\prod_{p\mid210}(1-p^{-2})<1.032\),
+\(\sum h_r/r^2\le e^{1/198}\) since \(p\ge11\), and
+\(\sum c_v/v\le e^{1/18}H_R\). The length term uses
+\((\sum\omega_D)(\sum\omega_D/D)\le(1/3)(7/15)(17/35)=17/225\);
+an inactive head prime contributes \(1/4\).
+
+The long sum uses the interval bound for \(v\), while the short
+constant term uses it for \(u,v\). A nonempty group has \(U>u_*\ge f_*\).
+The endpoint error therefore uses the same interval bound on \(v\)
+with coefficient \(.237+1100H_R/f_*<.86\) per unit of length,
+as \(H_R/f_*\) decreases from its value at 90.
+In the length term, after the interval bound for \(u\), expand \(rh_r\)
+and \(c_v\) as above. Their divisors cost at most \(e^{1/9+1/18}\);
+the two complementary factors and \(j\) remain coprime to \(210N\).
+Writing \(H_N=\sum_{n\le R,(n,210N)=1}1/n\), the three independent sums
+cost at most \(H_N^3\). The harmonic estimate above gives
+\(H(R/100)\ge3H_R/4\) for \(\log R\ge17.375\).
+Inclusion--exclusion through pairs now gives
+\[
+ \frac{H_N}{H_R}\le1-\tfrac34\sigma+\tfrac12\sigma^2
+ \le1-5\sigma/12,\qquad W H_N^3\le H_R^3.
+\]
+Thus the high price multiplies its frequency factor by
+\(\mathcal N R^2 e^{\tau L}\sqrt{2K_RA(B+C_{\rm len})}\).
+
+Put \(w=19/80,\ z=(1-a)/4,\ \tau=1/(99\log101)\).
+Then \(K_R\le1.252R^{1/100}\) and \(K_N\le1.655e^{\tau L}\).
+Indeed \((30/29)^{100}<31\); for \(p\ge101\) use
+\(\log c_p\le1/(p-2)\le\tau\log p\).
+The products of \(\max(1,c_p/p^k)\) over \(7<p<P\) are below
+\(1.252,1.655\) for \((k,P)=(1/100,31),(\tau,101)\).
+At \(s=90,105\), substitution of the displayed upper bounds for the
+Mellin factors (or their defining expressions) gives,
+respectively, \((.002331662,.006764049)\) and
+\((.000332889,.003930863)\). After \(t=L-s\) multiply the two entries
+by \(e^{-.105t}\) and \(e^{-d_st}\), where
+\(d_{90}=.020\) for \(0\le t\le15\), and \(d_{105}=.0114\).
+To see this, \(H_R^2/R,H_R/f_*\) decrease and
+\((\log R+2.535)/L\) increases. Also \(C_{\rm len}\) decreases since
+\[
+ 2w-(1-2c)>\frac{3w}{\log R+2.547}
+                    +\frac{3w/2-z}{h_*}
+ \qquad(L\ge90).
+\]
+The frequency polynomials have degrees three and one with positive
+coefficients. With \(R,F\) taken at \(s\), the two rates are therefore
+at least
+\[
+\begin{aligned}
+ \tfrac12-z-\tfrac w2-\tau-\frac{w}{\log R+2.547}
+      -\frac{3(z+w/2)}{\log(F\sqrt{105R})}&>.105,\\
+ \tfrac12-2w-\tau-\tfrac w{200}-\frac{2w}{\log(105R^2)}
+     &>\begin{cases}.0095&s=90,\\.0114&s=105.\end{cases}
+\end{aligned}
+\]
+At 90 the length term \(C_{\rm len}\) exceeds \(B\), and its
+logarithmic decay exceeds .06 by the same displayed inequality.
+The extra square-root multiplier is at most
+\(\sqrt{(1+e^{-.06t})/2}\). Its logarithm is convex, and
+\((1+e^{-.9})/2<e^{-.315}\), giving the asserted rate through 105.
+\end{proof}
+
+
+\paragraph{Conclusion.}
+The normalized net exceeds \(.00033958\) through \(90\), \(.0002244170\) on
+\([90,108]\), and \(.00026108\) on \([108,4600]\). Thus it exceeds \(2\cdot10^{-4}\) throughout. Since its unit
+\((N/6)V_N(z)\) is positive, the initial factor count gives a prime \(p\)
+for which \(N-p\) is prime or a product of two distinct primes.
+\end{document}

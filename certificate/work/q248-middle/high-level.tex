@@ -1,0 +1,143 @@
+% Frozen reference: r009-poisson-combined-proof.tex, Lemmas 2--5 and 7.
+% Full derivation and outward arithmetic: ../unified-chen-20261127/
+% unify-high-20261129-logconcave.md and its companion verifier
+% unify-high-20261129-logconcave.py, function two_endpoints.
+\paragraph{One ordinary level from 108 to 4600.}
+Assume the zero hypothesis of R009. Use the ordinary Rosser level
+\(\theta=.475\) up to the marked exponent \(d=21/80\), and the Selberg
+square of R009, Lemma~3, above \(d\). Against \eqref{upper}, the net
+exceeds \(.00043783\) in units of \(NV_N(N^{3/32})/6\) for
+\(108\le L=\log N\le4600\).
+
+\paragraph{Proof.}
+Set \(a=3/32\), \(\epsilon_0=2e^{-108a/2}/(108a)\),
+\(k=1-\epsilon_0-.000221635\), \(t=\theta/k\), and \(Y=.7397\).
+In R009, Lemma~2, the positive harmonic error through \(e^{aL}\)
+is at most \(\epsilon_0\) below \(10^8\), and at most \(.000222<\epsilon_0\)
+above it. The two label estimates there give \(\tau_p\ge k\log p\) for
+\(p\ge13\), and \(Y/k>.7397/.9987\) preserves the three group masses.
+For the first two Rosser cells, \(z=e^{aL}\) satisfies \(aLV(z^-)\ge.741(1-\epsilon_0)\)
+throughout. The Abel and square deductions in R009, Lemma~5, decrease
+from their values at 108. With the ordinary distribution error denoted by
+\(\mathcal E(L)\), its first row therefore gives the lower bound
+\[
+ .1992602454+\max\{0,\,1.5159575/L-5.657751\cdot10^{-8}L^2\}-\mathcal E(L).
+\]
+We shall prove \(L\mathcal E(L)\le1.157e^{-.0007(L-108)}\).
+
+Use the three last-prime groups \([11,29],[31,53],[59,251]\) of
+R009, Lemma~2. Their upper masses \(10^6m_0\) are \(2097,533,474\).
+Write \(\langle\cdot\rangle\) for the mean at the two endpoints
+with right weights \(5/12,.42,.36\), respectively. The first two groups
+have \(\sum_I m_r e^{d_r}\le25,60\), where \(d_r=A_r/(1-g_r)\) is the
+label loss and \(J_r=\sum_{p\le r}1/p\). Put
+\[
+\begin{aligned}
+ w_L&=(t-d)L/3,&\ell_L(r)&=(t-2a)L-d_r-4,\\
+ u_r(L)&=\log(aL)+.261498+\epsilon_0-J_r,&
+ D_L(r)&=\frac{1.002}{tL-d_r}\left(1+\frac1{tL-d_r-4}\right)+\frac1{2aL}.
+\end{aligned}
+\]
+At all six endpoints \(\ell_L>aL\) and \(u_r(L)>0\) from 108 onwards.
+Write \(p(v)=(1+1.2762/v)/v\), \(C(u)=\cosh u-1-u^2/2\), and
+\[
+ \lambda=1/2-t-.0007,\qquad
+ \Gamma=(15a/Y)(50/193)t\,e^{-.0007(108)}.
+\]
+In the character bound of R009, Lemma~2, after its appeal to Appendix~A.18,
+\(K-4(50/193)-.6575<(50/193)tL\). Thus \(Le^{.0007(L-108)}\mathcal E(L)\)
+is at most \(\Gamma L^3e^{-\lambda L}\) times the tested mass plus \(.004\).
+The latter bounds the remaining terms at 108. Each is a positive monomial
+of degree at most four times an exponential of decay rate greater than \(4/108\).
+
+For \(108\le L\le134\) put \(s=108\), and for \(L\ge134\) put \(s=134\).
+The functions \(D_L,1/\ell_L,p(w_L)\) are at most \(s/L\) times their
+values at \(s\), by their displayed denominators. After removal of the
+common factor \(\Gamma e^{-\lambda L}\), the first expression below bounds
+all prefixes with at least five factors. The other two bound the marked
+triples in that group by R009, Lemma~2.
+\[
+\begin{aligned}
+ &m_0s\langle D_s\rangle L^2\langle C(u(L))\rangle,\qquad
+   \frac{m_0s}{4}\langle1/\ell_s\rangle L^2\langle u(L)^2\rangle,\\
+ &\frac{3s^3p(w_s)^2\sum_I m_re^{d_r}}{4\ell_s(r_+)}e^{-w_L},
+   \qquad r_+=\max I .
+\end{aligned}
+\]
+Use the last bound for the first group throughout and for the second group
+from 134 onwards. For the remaining marked triples use the squared reciprocal sum.
+For \(r>251\) let \(W\) be the explicit upper bound for
+\(\sum_{r>251}\pi(r)/r^3\) in R009, Lemma~2 (the sum is over primes).
+With \(\nu=\theta-3a\), \(\kappa=ae^{.0013}/\log251\), the harmonic part
+of that tail, with the same common factor removed, is at most
+\[
+  \frac{W\kappa}{2}
+  \left[\frac{1.002}{\nu}\left(1+\frac1{\nu s-4}\right)+\frac1{2a}\right]
+  L(L-1/\kappa)^2.
+\]
+The remaining mass times \(L^3\) is nonincreasing. Its bound is \(s^3\) times
+\[
+\begin{split}
+ &\tfrac32 e^{-w_s}p(w_s)(p(w_s)+e^{-w_s})(e^{-ds/6}+p(ds/2))+W e^{-\nu s/2}\\
+ &\quad +\sum_I m_0\left[e^{-(ts-d_{r_+})/2}
+  +e^{(3a-t)s+d_{r_+}}p(as)^3/6+e^{-4}p(\ell_s(r_+))p(as)^2/4\right].
+\end{split}
+\]
+These are the single primes, the small-product tail, and the three
+elementary group terms of the same lemma. Here \(t>3a\), \(w_{108}>1\),
+\(108d/6>1\), and \(108\nu/2>3\).
+
+It remains to bound \(G(L)e^{-\lambda L}\) for
+\(G=L^2C(u_r(L)),\ L^2u_r(L)^2,\ L(L-1/\kappa)^2\).
+In all three cases \(\log G\) is concave both in \(L\) and in \(\log L\).
+Indeed \(u_r\) is affine in \(\log L\), and
+\(CC''-(C')^2=-[2\sinh(u/2)-u\cosh(u/2)]^2\), so \(\log C\) is
+increasing and concave on \(u>0\). For the last function the logarithmic
+derivative with respect to \(\log L\) is \(1+2L/(L-1/\kappa)\), which decreases.
+Put \(n=xG'(x)/G(x)\), equal respectively to \(2+C'(u_r(x))/C(u_r(x))\),
+\(2+2/u_r(x)\), and \(1+2x/(x-1/\kappa)\). The tangent in \(L\) gives the first upper
+bound below. The tangent in \(\log L\), followed by maximization of
+\((L/x)^n e^{-\lambda L}\), gives the second bound.
+\[
+ G(x)e^{-\lambda x+(n/x-\lambda)(L-x)},\qquad
+ G(x)e^{n(\log(n/(\lambda x))-1)}.
+\]
+Use the first bound at \(x=125\) up to 134. Its sum with the other
+exponentials is convex, hence takes its maximum at an endpoint.
+From 134 use the second bound at \(x=185,150,175\), in the order of
+the three functions above, and evaluate each decreasing term at 134.
+Substitution and upward rounding give
+\[
+\begin{array}{l|rrr}
+ &108&134& L\ge134\\ \hline
+ \text{five or more factors}&.398311&.622759&.828146\\
+ \text{marked triples, pair count}&.259768&.022164&.064214\\
+ \text{marked triples, reciprocal sum}&.313732&.385041&.139421\\
+ \text{harmonic tail above 251}&.069741&.102046&.118080\\
+ \text{elementary terms, including } .004&.033996&.020240&.006321
+\end{array}
+\]
+Each column sums to less than \(1.157\), proving the distribution bound.
+
+Finally \(LP(L)\) is convex for the radial term of \eqref{upper}.
+The ratio \((.27629L-1.345)/(19L/80-1.465)\) is a positive constant plus
+a positive simple pole below 108, and its product with \(L\) is convex.
+Expand \(E(L)\) in nonnegative powers of \(e^{-aL}\). For each branch
+of \(1/(1-\epsilon(L))\), a positive power \(j\) of \(2e^{-aL/2}/(aL)\)
+leaves the factor \(L^{1-j}\), so every factor is positive, decreasing
+and convex. With \(j=0\) use the preceding rational calculation for the
+constant term and convexity and decrease of \(Le^{-naL}\) for \(n\ge1\).
+Taking the larger of the two branches preserves convexity.
+Only the slower exponential of \eqref{upper} can have negative curvature
+after multiplication by \(L\). Its negative part is at most
+\[
+ .004671e^{-.0141(108-90)}(.0141)(2-.0141\cdot108)
+ <.000024385<6(5.657751\cdot10^{-8})108.
+\]
+It follows that \(L\) times the lower bound for the net, using the
+two-cell gain and subtracting any fixed margin, is concave on \([108,300]\).
+At 108 and 300 the ordinary bounds exceed \(.20192400587,.19584980774\),
+and \eqref{upper} is below \(.201486174916,.195392634746\), respectively.
+The endpoint gaps exceed \(.00043783,.00045717\).
+At 300, \(1.5159575/L-5.657751\cdot10^{-8}L^2<0\). Thereafter the bare
+ordinary term with the decreasing distribution bound and switched price suffices.

@@ -1,0 +1,5 @@
+# The certificate manifest and archive identify exact bytes across platforms.
+/certificate/** -text
+/sieve-certificate.zip binary
+/*.lean text eol=lf
+/README.md text eol=lf
