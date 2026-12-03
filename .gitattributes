@@ -3,3 +3,4 @@
 /sieve-certificate.zip binary
 /*.lean text eol=lf
 /README.md text eol=lf
+/lean-section4-low/** -text
