@@ -33,6 +33,8 @@ The worker count controls parallelism. The [135 rows](certificate/section4-r016-
 
 ## Lean checks
 
+The [Lean 4.36 formalization of Section 4](lean-section4-middle-high/) proves a strict gap greater than $0.00030$ in the same sieve units for every even $N$ with $90\leq\log N\leq4600$, under the explicit Dirichlet GRH hypothesis. The directory gives the theorem, toolchain pins, and verification record for manuscript revision `ad05bb0f11324c2c7184218c26ad2fdd0a9b41bf`.
+
 With Lean 4.32.1 and its standard library, run:
 
 ```sh

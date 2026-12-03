@@ -1,0 +1,35 @@
+import SprintCentralVolumeGrid
+
+namespace UnifiedSievePilot
+
+private def volumeCells : List CentralVolumeDirectedCell := [
+  ⟨5352, 5410, 12, 85852256018, 86166630785972418⟩,
+  ⟨5410, 5469, 12, 85960043718, 86039768742863736⟩,
+  ⟨5469, 5529, 12, 86068510633, 85883396333352097⟩,
+  ⟨5529, 5589, 12, 86177622463, 85790779512904420⟩,
+  ⟨5589, 5650, 12, 86285556592, 85714576956737257⟩,
+  ⟨5650, 5712, 12, 86394108241, 85563671739089569⟩,
+  ⟨5712, 5774, 12, 86503245040, 85489117876862725⟩,
+  ⟨5774, 5837, 12, 86611203602, 85371307572737921⟩,
+  ⟨5837, 5901, 12, 86719722452, 85211244183344470⟩,
+  ⟨5901, 5965, 12, 86828771070, 85139396026101648⟩,
+  ⟨5965, 6030, 12, 86936643345, 85068493212979727⟩,
+  ⟨6030, 6096, 12, 87045022897, 84942305352669383⟩,
+  ⟨6096, 6163, 12, 87153880973, 84831531064452648⟩,
+  ⟨6163, 6230, 12, 87263189509, 84722224545640635⟩,
+  ⟨6230, 6298, 12, 87371316117, 84627627206811383⟩,
+  ⟨6298, 6367, 12, 87479874016, 84467391968949688⟩
+]
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 4000000 in
+private theorem cellsChecked : centralVolumeGridCheck 5352 6367 volumeCells = true := by
+  decide +kernel
+
+theorem sprintCentralVolumeCells02 {point : ℝ} (inside : point ∈ Set.Ico 5352 6367) :
+    (0.73828125 : ℝ) ≤ ordinaryPrimeVolumeBefore point * Real.log point :=
+  centralVolumeGridCheck_sound cellsChecked inside
+
+#print axioms sprintCentralVolumeCells02
+
+end UnifiedSievePilot

@@ -1,0 +1,21 @@
+{
+  "audited_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "central_arithmetic_shards": 1320,
+  "central_coverage_groups": 42,
+  "entry_compile_exit": 0,
+  "entry_compile_seconds": 8.724,
+  "entry_independent_replay_exit": 0,
+  "entry_independent_replay_seconds": 32.216,
+  "entry_queue_seconds": 0.005,
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "lean_version": "4.36.0",
+  "manuscript_revision": "ad05bb0f11324c2c7184218c26ad2fdd0a9b41bf",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "object_sha256": "7ff99cedf3e16dfb2d7b67bb1d43e5731b0b34d727360fff4fff0acb7a89c299",
+  "source_sha256": "b369c7bafc0862c963e39a2cb87a4b71bdbf7a8a8cd78196d54534ab314c9f6a",
+  "theorem": "UnifiedSievePilot.sprintRangeMarginFrom90"
+}
