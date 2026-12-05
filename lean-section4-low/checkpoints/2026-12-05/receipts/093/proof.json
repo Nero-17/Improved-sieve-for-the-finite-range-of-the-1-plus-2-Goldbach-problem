@@ -1,0 +1,53 @@
+{
+  "actual_sieve_proof": "kernel_verified_under_explicit_grh",
+  "arithmetic": "published_table_checked",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "canonical_wrapper": {
+    "compile_peak_rss_kib": 7727836,
+    "compile_s": 6.132,
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "olean_sha256": "b7f0c0e9b2ad2a8a5200ea7e123da8c1b5fcd4149416e18ec7d924abe22ad448",
+    "queue_s": 0.002,
+    "replay_peak_rss_kib": 6831528,
+    "replay_s": 17.053,
+    "source_sha256": "4e232668a23bce7911cf94cacf07ccb1c81a87dc159942ca1fffd5dabe4876e7"
+  },
+  "dispatch_queue_s": 0.001,
+  "mode": "proof",
+  "paper_commit": "ad05bb0f11324c2c7184218c26ad2fdd0a9b41bf",
+  "proof_registration": {
+    "module": "SprintSecantRow093",
+    "theorem": "UnifiedSievePilot.sprintSecantRow093"
+  },
+  "published_table_sha256": "4dcd7f4829581e6f71a01607eb6db2337290932806c1c8ba727b6cc84d51a8c2",
+  "registered_module": {
+    "compile_peak_rss_kib": 7734032,
+    "compile_s": 6.067,
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "olean_sha256": "02c5d3fcebbad8669afc5c2a43f0d05780a54c64b5c2c636253309b612e8d771",
+    "queue_s": 0.004,
+    "replay_peak_rss_kib": 6830980,
+    "replay_s": 16.386,
+    "source_sha256": "9e42894d6495032e529fb934ef6f36927a16947f960d789e38debdbdf7bb69e7"
+  },
+  "row": {
+    "chord": true,
+    "id": 93,
+    "left": "137/2",
+    "method": "actual-box high square and secant",
+    "method_index": 7,
+    "net": "0.003053038875",
+    "ordinary": "0.219491029405",
+    "radial": "0.205182955926",
+    "right": "69",
+    "spectral": "0.010795664351",
+    "switched": "0.216437990530"
+  },
+  "started_at": "2026-12-05T04:14:02.338623+00:00",
+  "wall_s": 47.827,
+  "workers": 1
+}

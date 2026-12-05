@@ -1,5 +1,11 @@
 # Section 4 lower range in Lean 4.36
 
+## Latest checkpoint
+
+The [5 December checkpoint](checkpoints/2026-12-05/) records 80 of 135 accepted cells and the continuous theorem through log N = 55.375.
+
+## 4 December checkpoint
+
 This snapshot records Lean acceptance for **47 of the 135 lower-range cells** of manuscript revision `ad05bb0f11324c2c7184218c26ad2fdd0a9b41bf`. The accepted cells are **1–38, 43–47, and 86–89**. Each recorded result proves a strict gap between the actual ordinary and switched sieve scores on its stated closed interval, under the explicit Dirichlet GRH hypothesis. This is partial Lean coverage of the lower range $42.83\leq\log N\leq90$. The numerical verification of all 135 rows is described in the repository README.
 
 [The acceptance index](acceptance-index.json) lists the verification records and SHA-256 hashes of the retained Lean objects. The archived registered proof matches its acceptance record for each of the 47 cells. Canonical row wrappers are also retained for 44 cells. Cells 22 and 23 were accepted in the joint verification for cells 22–29, and cell 43 retains its original independently checked module.
