@@ -37,6 +37,8 @@ The [Lean 4.36 formalization of Section 4](lean-section4-middle-high/) proves a 
 
 The [lower-range Lean 4.36 checkpoints](lean-section4-low/) publish source, compiled objects or release links, and acceptance receipts for 126 of the 135 cells with independently checked proofs for the actual sieve gap under explicit Dirichlet GRH. The [7 December checkpoint](lean-section4-low/checkpoints/2026-12-07/) adds 46 cells.
 
+The [7 December partial proof update](lean-section4-low/checkpoints/2026-12-07/partial/) records verified components of the nine remaining cells and the dependencies still needed for whole-range composition.
+
 With Lean 4.32.1 and its standard library, run:
 
 ```sh

@@ -7,6 +7,7 @@ Each published row proves that the actual ordinary sieve score exceeds the switc
 - [Acceptance index](acceptance-index.json) records the exact rational endpoints and receipt hashes.
 - [Source](src/), [compiled objects](objects/), and [original receipts](receipts/) are grouped by zero-padded row number.
 - [SHA256SUMS](SHA256SUMS) covers every published source, object, receipt, and the index.
+- The [partial proof update](partial/) records later component acceptances for the nine remaining rows.
 
 ## Verify and replay
 

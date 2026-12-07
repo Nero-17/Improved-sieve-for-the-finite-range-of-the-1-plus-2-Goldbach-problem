@@ -4,6 +4,8 @@
 
 The [7 December checkpoint](checkpoints/2026-12-07/) adds 46 accepted cells. The public checkpoints now cover 126 of 135 cells.
 
+The [partial proof update](checkpoints/2026-12-07/partial/) records subsequent acceptance of individual components in the remaining cells.
+
 ## 5 December checkpoint
 
 The [5 December checkpoint](checkpoints/2026-12-05/) records 80 of 135 accepted cells and the continuous theorem through log N = 55.375.
