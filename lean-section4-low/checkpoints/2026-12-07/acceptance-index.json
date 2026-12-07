@@ -168,7 +168,8 @@
       "right": "249/4",
       "receipt_sha256": "1736ad376d888ef1653206a4b25235e50c907e4a3c9e04c451bee865b532266c",
       "modules": [
-        "SprintBatchRow078"
+        "SprintBatchRow078",
+        "SprintChordRow078"
       ]
     },
     {
