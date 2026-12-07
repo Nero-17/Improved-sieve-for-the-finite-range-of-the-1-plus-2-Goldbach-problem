@@ -2,7 +2,7 @@
 
 ## Latest checkpoint
 
-The [7 December checkpoint](checkpoints/2026-12-07/) adds 44 accepted cells. The public checkpoints now cover 124 of 135 cells.
+The [7 December checkpoint](checkpoints/2026-12-07/) adds 45 accepted cells. The public checkpoints now cover 125 of 135 cells.
 
 ## 5 December checkpoint
 
