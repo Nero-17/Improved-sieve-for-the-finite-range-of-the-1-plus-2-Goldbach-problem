@@ -1,0 +1,26 @@
+{
+  "acceptance_evidence": "isolated original-replay terminal receipt",
+  "artifact": "SprintChordRow083OrdinaryLowSub0MarkedFiniteInputs401Part23.olean",
+  "artifact_role": "compiled terminal from the effective source fingerprint; no claim of target adoption",
+  "declaration_names": [
+    "UnifiedSievePilot.sprintChordRow083OrdinaryLowSub0MarkedGateCap401Band46",
+    "UnifiedSievePilot.sprintChordRow083OrdinaryLowSub0MarkedGateCap401Band47",
+    "UnifiedSievePilot.sprintChordRow083OrdinaryLowSub0MarkedLogCap401Band46",
+    "UnifiedSievePilot.sprintChordRow083OrdinaryLowSub0MarkedLogCap401Band47",
+    "UnifiedSievePilot.sprintChordRow083OrdinaryLowSub0MarkedReciprocalCap401Band46",
+    "UnifiedSievePilot.sprintChordRow083OrdinaryLowSub0MarkedReciprocalCap401Band47"
+  ],
+  "effective_source_sha256": "0a479bbd5d089dc0581adf5853a3420ce654bfed14cd9b097470ff4e8ea8a0c5",
+  "module": "SprintChordRow083OrdinaryLowSub0MarkedFiniteInputs401Part23",
+  "original_acceptance_seal_sha256": "2a9070a1c08a91628b57464e1f77e7dad251acda49e831cc67ce072181abece1",
+  "original_stock_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "part": 23,
+  "resolved_modules": 11235,
+  "row": 83,
+  "scope": "accepted finite part; compiled terminal object",
+  "sha256": "958323345070aee48752ad11bdde66617d7d8f76790070cc95b66bb06caaf9fd"
+}

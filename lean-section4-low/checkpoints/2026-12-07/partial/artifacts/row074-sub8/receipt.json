@@ -1,0 +1,16 @@
+{
+  "acceptance_evidence": "source-run spectral terminal receipt",
+  "artifact": "SprintChordRow074OrdinaryLowSub8MarkedSpectralCertificate293.lean",
+  "artifact_role": "frozen source; the matching compiled terminal is not part of this release",
+  "module": "SprintChordRow074OrdinaryLowSub8MarkedSpectralCertificate293",
+  "original_acceptance_seal_sha256": "f749e14d838470fa2ea858a9fcae7255b0bd3fa881c031c5b7c430edc7d7830d",
+  "original_stock_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "row": 74,
+  "scope": "accepted spectral branch; exact frozen terminal source",
+  "sha256": "8808f92f41bd10e604e147214c51cae85544542bc6538d151eb38dcad157b684",
+  "sub": 8
+}

@@ -1,0 +1,25 @@
+{
+  "acceptance_evidence": "source-run original-replay terminal receipt",
+  "artifact": "SprintChordRow081OrdinaryLowSub13MarkedFiniteInputs373Part38.olean",
+  "artifact_role": "compiled terminal",
+  "declaration_names": [
+    "sprintChordRow081OrdinaryLowSub13MarkedGateCap373Band76",
+    "sprintChordRow081OrdinaryLowSub13MarkedLogCap373Band76",
+    "sprintChordRow081OrdinaryLowSub13MarkedGateCap373Band77",
+    "sprintChordRow081OrdinaryLowSub13MarkedLogCap373Band77",
+    "sprintChordRow081OrdinaryLowSub13MarkedReciprocalCap373Band76",
+    "sprintChordRow081OrdinaryLowSub13MarkedReciprocalCap373Band77"
+  ],
+  "module": "SprintChordRow081OrdinaryLowSub13MarkedFiniteInputs373Part38",
+  "original_acceptance_seal_sha256": "c663bc3531d732e709ea57d59b3822b4303782e4f65bfc32f4cc6b329dcc305d",
+  "original_stock_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "part": 38,
+  "resolved_modules": 11274,
+  "row": 81,
+  "scope": "accepted finite part; compiled terminal object",
+  "sha256": "0ab0bd27ae86e99d41f55f9fb6c85478b335f318f49a66b1e20727deeae1e2e9"
+}

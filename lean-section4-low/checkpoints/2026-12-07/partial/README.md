@@ -15,3 +15,7 @@ As of 19:39 UTC on 7 December 2026, **126 of 135 rows** have formal whole-row ac
 | 85 | For the first Census value, 331 groups and the Suffix30 conclusion passed on `[30,40)`. Two separate batches of 24 groups each passed on `[23,26)` and `[26,30)`. | Finish the remaining groups, the suffix assembly, and the rest of the row. |
 
 The two gaps in the whole-range assembly are `[60,62]` and `[249/4,65]` in `log N`. The fixed global representation statement retains explicit Dirichlet GRH and `BinaryGoldbachUpTo (4 * 10 ^ 18)`. The [whole-row checkpoint](../) remains the source for the verified intervals, exact row receipts, and replay instructions.
+
+## Downloadable proof artifacts
+
+The [selected source and terminal objects](artifacts/) include public acceptance receipt summaries. The [compiled object bundles](object-deltas/) contain 1,322 objects from the corresponding verified transfer archives, with relative-path SHA-256 manifests. Replay also requires the exact base workspace and shared dependency overlays.
