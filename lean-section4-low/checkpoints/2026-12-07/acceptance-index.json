@@ -142,6 +142,16 @@
       ]
     },
     {
+      "row": 76,
+      "left": "245/4",
+      "right": "123/2",
+      "receipt_sha256": "5efb900b253af834e5319ce97a2418481cac3d20c7571cfe2d12d1b38a477396",
+      "modules": [
+        "SprintBatchRow076",
+        "SprintChordRow076"
+      ]
+    },
+    {
       "row": 78,
       "left": "62",
       "right": "249/4",

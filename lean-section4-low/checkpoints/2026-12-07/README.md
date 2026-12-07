@@ -1,8 +1,8 @@
 # Section 4 lower-range Lean checkpoint, 7 December 2026
 
-This checkpoint adds canonical Lean sources, compiled objects, and original acceptance receipts for **43 rows** of the frozen lower-range table. Together with the [5 December checkpoint](../2026-12-05/), the public per-row records cover **123 of 135 rows**: 1–72, 78, and 86–135. The 43 new rows are 59–72, 78, and 108–135.
+This checkpoint adds canonical Lean sources, compiled objects, and original acceptance receipts for **44 rows** of the frozen lower-range table. Together with the [5 December checkpoint](../2026-12-05/), the public per-row records cover **124 of 135 rows**: 1–72, 76, 78, and 86–135. The 44 new rows are 59–72, 76, 78, and 108–135.
 
-Each published row proves that the actual ordinary sieve score exceeds the switched score by more than `(3 / 10000) * sieveScale N` and gives a representation on its stated closed interval, for even natural numbers under explicit Dirichlet GRH. All included receipts record the three standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The two other individually accepted rows, 75 and 76, are awaiting transfer of their public artifacts. Whole-range composition remains pending.
+Each published row proves that the actual ordinary sieve score exceeds the switched score by more than `(3 / 10000) * sieveScale N` and gives a representation on its stated closed interval, for even natural numbers under explicit Dirichlet GRH. All included receipts record the three standard axioms `propext`, `Classical.choice`, and `Quot.sound`. Row 75 was accepted separately, and its public artifacts are awaiting recovery. Whole-range composition remains pending.
 
 - [Acceptance index](acceptance-index.json) records the exact rational endpoints and receipt hashes.
 - [Source](src/), [compiled objects](objects/), and [original receipts](receipts/) are grouped by zero-padded row number.
