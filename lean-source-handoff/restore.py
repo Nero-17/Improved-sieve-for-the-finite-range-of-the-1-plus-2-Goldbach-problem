@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import zipfile
 from contextlib import ExitStack
 from pathlib import Path, PurePosixPath
@@ -18,6 +19,11 @@ def main():
     if args.output.exists() and any(args.output.iterdir()):
         parser.error('output folder must be empty')
     destination = args.output.resolve()
+    if os.name == 'nt':
+        absolute = str(destination)
+        if not absolute.startswith('\\\\?\\'):
+            prefix = '\\\\?\\UNC\\' if absolute.startswith('\\\\') else '\\\\?\\'
+            destination = Path(prefix + (absolute[2:] if absolute.startswith('\\\\') else absolute))
     destination.mkdir(parents=True, exist_ok=True)
     restored = 0
 
