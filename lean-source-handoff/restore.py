@@ -13,6 +13,7 @@ def main():
     parser.add_argument('index', type=Path, help='Downloaded index ZIP')
     parser.add_argument('output', type=Path, help='Empty or new output folder')
     parser.add_argument('--prefix', default='', help='Restore only indexed paths starting with this prefix')
+    parser.add_argument('--sha256', help='Select a specific source hash from the index')
     args = parser.parse_args()
     if args.output.exists() and any(args.output.iterdir()):
         parser.error('output folder must be empty')
@@ -27,6 +28,8 @@ def main():
             for line in stream:
                 row = json.loads(line)
                 if not row['path'].startswith(args.prefix):
+                    continue
+                if args.sha256 and row['sha256'] != args.sha256:
                     continue
                 relative_path = PurePosixPath(row['path'])
                 if relative_path.is_absolute() or '..' in relative_path.parts or '\\' in row['path']:
@@ -45,11 +48,13 @@ def main():
                     raise ValueError(f'Indexed path escaped the destination: {relative_path}')
                 if target.exists():
                     if target.read_bytes() != data:
-                        raise ValueError(f'Conflicting source snapshots: {relative_path}')
+                        raise ValueError(f'Conflicting source snapshots: {relative_path}. Select a specific version with --sha256.')
                     continue
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
                 restored += 1
+    if not restored:
+        parser.error('no indexed source files matched')
     print(f'Restored {restored} files')
 
 
