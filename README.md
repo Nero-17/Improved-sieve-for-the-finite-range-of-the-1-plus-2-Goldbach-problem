@@ -39,6 +39,8 @@ The [lower-range Lean 4.36 checkpoints](lean-section4-low/) publish source, comp
 
 The [7 December partial proof update](lean-section4-low/checkpoints/2026-12-07/partial/) records verified components of the nine remaining cells and the dependencies still needed for whole-range composition.
 
+The [Lean source handoff](lean-source-handoff/) preserves workspace and cloud source snapshots, including unfinished proof modules and alternative attempts.
+
 With Lean 4.32.1 and its standard library, run:
 
 ```sh
